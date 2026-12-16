@@ -1,0 +1,331 @@
+/* ==========================================================================
+   App shell — masthead, centered stage, floating demo dock, live region
+   ========================================================================== */
+
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* --- Masthead ------------------------------------------------------------ */
+.masthead {
+  position: absolute;
+  top: 15px;
+  right: 28px;
+  left: 28px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sigil {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--cyan-bright);
+  filter: drop-shadow(0 0 6px rgba(51, 200, 255, 0.72));
+}
+
+.sigil svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brandName {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: var(--cyan-core);
+  text-shadow: 0 0 12px rgba(51, 200, 255, 0.6);
+  white-space: nowrap;
+}
+
+.brandTag {
+  padding-left: 11px;
+  border-left: 1px solid rgba(108, 228, 255, 0.32);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaDot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyan-bright);
+  box-shadow: 0 0 8px rgba(51, 200, 255, 0.95);
+  animation: statusBlink 3.2s ease-in-out infinite;
+}
+
+.metaDivider {
+  width: 1px;
+  height: 10px;
+  background: rgba(108, 228, 255, 0.26);
+}
+
+@keyframes statusBlink {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --- Stage viewport ------------------------------------------------------ */
+.main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 40px 0 70px;
+}
+
+/* --- Floating demo dock -------------------------------------------------- */
+.dockWrap {
+  position: fixed;
+  bottom: 13px;
+  left: 50%;
+  z-index: 40;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  transform: translateX(-50%);
+}
+
+.dockFrame {
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(51, 200, 255, 0.24) 0%,
+    rgba(140, 232, 255, 0.72) 22%,
+    rgba(51, 200, 255, 0.34) 50%,
+    rgba(140, 232, 255, 0.72) 78%,
+    rgba(51, 200, 255, 0.24) 100%
+  );
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0 50%);
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(28, 125, 255, 0.2));
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 8px 5px 13px;
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0 50%);
+  background:
+    linear-gradient(180deg, rgba(14, 36, 60, 0.97) 0%, rgba(5, 16, 30, 0.98) 58%, rgba(3, 10, 20, 0.99) 100%);
+  box-shadow: inset 0 1px 0 rgba(216, 247, 255, 0.16);
+}
+
+.dockLabel {
+  padding: 0 10px 0 4px;
+  border-right: 1px solid rgba(108, 228, 255, 0.22);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: var(--text-dim);
+  user-select: none;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 33px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-soft);
+  transition:
+    color 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s var(--ease-out-expo);
+}
+
+.control svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--cyan-bright);
+  filter: drop-shadow(0 0 5px rgba(51, 200, 255, 0.55));
+}
+
+.control:hover:not(:disabled) {
+  border-color: rgba(108, 228, 255, 0.42);
+  background: rgba(51, 200, 255, 0.12);
+  box-shadow:
+    0 0 18px rgba(51, 200, 255, 0.16),
+    inset 0 0 12px rgba(51, 200, 255, 0.06);
+  color: #f4fdff;
+  transform: translateY(-1px);
+}
+
+.control:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--cyan-core);
+  outline-offset: -2px;
+}
+
+.control:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #a6efff 0%, #33c8ff 55%, #1b9de2 100%);
+  box-shadow:
+    0 0 18px rgba(51, 200, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: #03131f;
+}
+
+.primary svg {
+  color: #03131f;
+  filter: none;
+}
+
+.primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: linear-gradient(135deg, #c4f5ff 0%, #55d6ff 55%, #25a9ef 100%);
+  box-shadow:
+    0 0 26px rgba(51, 200, 255, 0.66),
+    inset 0 1px 0 rgba(255, 255, 255, 0.66);
+  color: #020c16;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .main {
+    padding: 58px 0 88px;
+  }
+
+  .masthead {
+    top: 16px;
+    right: 20px;
+    left: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .main {
+    align-items: flex-start;
+    padding: 48px 0 78px;
+  }
+
+  .masthead {
+    top: 13px;
+    right: 14px;
+    left: 14px;
+  }
+
+  .brandName {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+
+  .brandTag,
+  .meta {
+    display: none;
+  }
+
+  .dockWrap {
+    bottom: 10px;
+    width: calc(100vw - 14px);
+  }
+
+  .dockFrame {
+    width: 100%;
+  }
+
+  .dock {
+    justify-content: center;
+    padding: 5px 6px;
+    gap: 2px;
+  }
+
+  .dockLabel {
+    display: none;
+  }
+
+  .control {
+    flex: 1;
+    justify-content: center;
+    height: 36px;
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 10px;
+    letter-spacing: 0.07em;
+  }
+
+  .control svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .control {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .control svg {
+    display: none;
+  }
+}

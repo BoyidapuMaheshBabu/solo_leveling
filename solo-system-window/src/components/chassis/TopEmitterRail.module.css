@@ -1,0 +1,303 @@
+.emitter {
+  --housing-top: 8px;
+  --housing-h: 44px;
+  --rail-x: 52px;
+  --y-upper: 6px;
+  --y-core: 17px;
+  --y-lower: 24px;
+  --y-trace: 34px;
+  --crest-w: 124px;
+  --crest-top: 7px;
+
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: var(--top-rail-h, 68px);
+  pointer-events: none;
+}
+
+.halo {
+  position: absolute;
+  top: -6px;
+  left: 1%;
+  right: 1%;
+  height: 76px;
+  background: radial-gradient(58% 62% at 50% 50%, rgba(51, 200, 255, 0.36), rgba(28, 125, 255, 0.12) 48%, transparent 74%);
+  z-index: 0;
+}
+
+.bloom {
+  position: absolute;
+  top: calc(var(--housing-top) + 24px);
+  left: 2.5%;
+  right: 2.5%;
+  height: 168px;
+  background:
+    radial-gradient(58% 100% at 50% 0%, rgba(72, 214, 255, 0.42) 0%, rgba(28, 125, 255, 0.2) 28%, rgba(11, 56, 118, 0.08) 55%, transparent 76%),
+    linear-gradient(180deg, rgba(51, 200, 255, 0.16) 0%, transparent 48%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.78) 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.78) 30%, transparent 100%);
+  z-index: 1;
+}
+
+/* --- Main chamfered metal pod ------------------------------------------- */
+.housing {
+  position: absolute;
+  top: var(--housing-top);
+  left: 0;
+  right: 0;
+  height: var(--housing-h);
+  z-index: 2;
+  overflow: hidden;
+  clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0 50%);
+  background:
+    linear-gradient(
+      180deg,
+      #2a4d6d 0%,
+      #10263f 13%,
+      #071526 36%,
+      #030a14 58%,
+      #081a2e 82%,
+      #1c4867 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(216, 247, 255, 0.36),
+    inset 0 -1px 0 rgba(51, 200, 255, 0.42);
+}
+
+.housing::before {
+  content: '';
+  position: absolute;
+  inset: 4px 36px;
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+  background: linear-gradient(180deg, #0b1f36 0%, #06121f 34%, #02070e 68%, #071b2f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 247, 255, 0.14),
+    inset 0 -1px 0 rgba(51, 200, 255, 0.22);
+}
+
+.sheen {
+  position: absolute;
+  top: 2px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(216, 247, 255, 0.7) 22%, rgba(216, 247, 255, 0.3) 55%, rgba(216, 247, 255, 0.7) 78%, transparent);
+}
+
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(4, 10, 18, 0.55), rgba(2, 6, 12, 0.92) 45%, rgba(3, 9, 16, 0.7));
+  box-shadow: 1px 0 0 rgba(108, 228, 255, 0.16);
+  opacity: 0.72;
+}
+
+/* --- Parallel emitter rails --------------------------------------------- */
+.rail {
+  position: absolute;
+  left: var(--rail-x);
+  right: var(--rail-x);
+  z-index: 3;
+  border-radius: 999px;
+}
+
+.railUpper {
+  top: var(--y-upper);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(108, 228, 255, 0.62) 7%,
+    rgba(216, 247, 255, 0.86) 28%,
+    rgba(108, 228, 255, 0.5) 52%,
+    rgba(216, 247, 255, 0.86) 76%,
+    rgba(108, 228, 255, 0.55) 93%,
+    transparent 100%
+  );
+  opacity: 0.78;
+}
+
+.railCore {
+  top: var(--y-core);
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(51, 200, 255, 0.06) 0%,
+    #6ce4ff 7%,
+    #d8f7ff 26%,
+    #8ceaff 45%,
+    #33c8ff 61%,
+    #d8f7ff 82%,
+    rgba(51, 200, 255, 0.08) 100%
+  );
+  box-shadow:
+    0 0 8px rgba(108, 228, 255, 0.96),
+    0 0 22px rgba(51, 200, 255, 0.82),
+    0 0 48px rgba(28, 125, 255, 0.52);
+}
+
+.railCore::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-50%);
+}
+
+.railLower {
+  top: var(--y-lower);
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(51, 200, 255, 0.04) 0%,
+    rgba(108, 228, 255, 0.9) 12%,
+    rgba(51, 200, 255, 0.55) 32%,
+    rgba(216, 247, 255, 0.9) 54%,
+    rgba(51, 200, 255, 0.5) 72%,
+    rgba(108, 228, 255, 0.9) 88%,
+    rgba(51, 200, 255, 0.04) 100%
+  );
+  box-shadow:
+    0 0 7px rgba(51, 200, 255, 0.85),
+    0 0 18px rgba(28, 125, 255, 0.45);
+  opacity: 0.92;
+}
+
+.railTrace {
+  top: var(--y-trace);
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(108, 228, 255, 0.8) 0,
+    rgba(108, 228, 255, 0.8) 18px,
+    transparent 18px,
+    transparent 29px
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  opacity: 0.68;
+}
+
+.vent {
+  position: absolute;
+  top: var(--y-upper);
+  width: 46px;
+  height: 7px;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(108, 228, 255, 0.58) 0,
+    rgba(108, 228, 255, 0.58) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  opacity: 0.55;
+}
+
+.ventLeft {
+  left: 68px;
+}
+
+.ventRight {
+  right: 68px;
+}
+
+/* --- Vector chassis outline & crest ------------------------------------- */
+.chassisLine {
+  position: absolute;
+  top: var(--housing-top);
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: var(--housing-h);
+  overflow: visible;
+}
+
+.chassisLine path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.chassisLine circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.crest {
+  position: absolute;
+  top: calc(var(--housing-top) + var(--crest-top));
+  left: 50%;
+  z-index: 6;
+  width: var(--crest-w);
+  height: auto;
+  overflow: visible;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 7px rgba(51, 200, 255, 0.55));
+}
+
+.flare {
+  position: absolute;
+  top: calc(var(--housing-top) + var(--y-core));
+  left: 3%;
+  right: 3%;
+  height: 3px;
+  z-index: 8;
+  border-radius: 999px;
+  transform-origin: center;
+  background: linear-gradient(90deg, transparent, #d8f7ff 20%, #ffffff 50%, #d8f7ff 80%, transparent);
+  box-shadow:
+    0 0 14px 3px rgba(108, 228, 255, 0.92),
+    0 0 52px 12px rgba(51, 200, 255, 0.56);
+  pointer-events: none;
+}
+
+@media (max-width: 1080px) {
+  .emitter {
+    --crest-top: 6px;
+    --crest-w: 112px;
+  }
+}
+
+@media (max-width: 640px) {
+  .emitter {
+    --housing-top: 5px;
+    --housing-h: 38px;
+    --rail-x: 32px;
+    --y-upper: 4px;
+    --y-core: 13px;
+    --y-lower: 20px;
+    --y-trace: 29px;
+    --crest-w: 88px;
+    --crest-top: 3px;
+  }
+
+  .housing {
+    clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+  }
+
+  .housing::before {
+    inset: 3px 24px;
+  }
+
+  .vent {
+    display: none;
+  }
+
+  .bloom {
+    height: 112px;
+    top: calc(var(--housing-top) + 18px);
+  }
+
+  .halo {
+    height: 56px;
+  }
+}

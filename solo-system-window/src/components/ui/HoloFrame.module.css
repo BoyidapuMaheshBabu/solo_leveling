@@ -1,0 +1,50 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(51, 200, 255, 0.32));
+}
+
+.outline {
+  fill: none;
+  stroke-width: 1.35px;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.inner {
+  fill: none;
+  stroke: rgba(108, 228, 255, 0.42);
+  stroke-width: 0.8px;
+  stroke-dasharray: 1 0;
+  opacity: 0.8;
+}
+
+.corner {
+  fill: none;
+  stroke: var(--cyan-core);
+  stroke-width: 2.4px;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  opacity: 0.96;
+}
+
+.tick {
+  fill: none;
+  stroke: var(--cyan-bright);
+  stroke-width: 1.2px;
+  stroke-linecap: square;
+  opacity: 0.7;
+}
+
+.quest .inner {
+  stroke-dasharray: 42 4 8 4;
+}
+
+.skills .inner {
+  opacity: 0.62;
+}
