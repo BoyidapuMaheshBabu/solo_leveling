@@ -1,6 +1,6 @@
 .body {
   min-height: var(--panel-h, 556px);
-  padding: 0 26px 24px;
+  padding: 0 26px var(--space-6);
 }
 
 /* --- Level, job, title -------------------------------------------------- */
@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   gap: clamp(14px, 2.2vw, 26px);
-  padding: 4px 0 14px;
+  padding: var(--space-1) 0 14px;
 }
 
 .level {
@@ -25,11 +25,11 @@
   font-weight: 700;
   line-height: 0.76;
   letter-spacing: 0.01em;
-  color: #f4fdff;
+  color: var(--color-text-strong);
   text-shadow:
-    0 0 10px rgba(216, 247, 255, 0.95),
-    0 0 26px rgba(51, 200, 255, 0.68),
-    0 0 62px rgba(28, 125, 255, 0.46);
+    0 0 10px rgba(var(--rgb-cyan-core), 0.95),
+    0 0 26px rgba(var(--rgb-cyan), 0.68),
+    0 0 62px rgba(var(--rgb-blue-deep), 0.46);
 }
 
 .levelLabel {
@@ -39,8 +39,8 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.34em;
-  color: var(--cyan-core);
-  text-shadow: 0 0 10px rgba(51, 200, 255, 0.6);
+  color: var(--color-cyan-core);
+  text-shadow: 0 0 10px rgba(var(--rgb-cyan), 0.6);
 }
 
 .meta {
@@ -48,7 +48,7 @@
   flex-direction: column;
   gap: 9px;
   padding-left: clamp(12px, 1.8vw, 20px);
-  border-left: 1px solid rgba(108, 228, 255, 0.22);
+  border-left: 1px solid rgba(var(--rgb-cyan-bright), var(--alpha-line-soft));
 }
 
 .metaRow {
@@ -64,28 +64,28 @@
   font-size: 0.8em;
   font-weight: 600;
   letter-spacing: 0.13em;
-  color: var(--cyan-bright);
-  text-shadow: 0 0 9px rgba(51, 200, 255, 0.45);
+  color: var(--color-cyan-bright);
+  text-shadow: 0 0 9px rgba(var(--rgb-cyan), 0.45);
 }
 
 .metaRow dd {
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: var(--text);
-  text-shadow: 0 0 12px rgba(108, 228, 255, 0.34);
+  color: var(--color-text);
+  text-shadow: 0 0 12px rgba(var(--rgb-cyan-bright), 0.34);
 }
 
 /* --- Raised inset containers ------------------------------------------- */
 .inset {
   position: relative;
   z-index: 1;
-  border: 1px solid rgba(176, 232, 255, 0.56);
+  border: 1px solid rgba(var(--rgb-cyan-pale), 0.56);
   background:
-    linear-gradient(180deg, rgba(8, 23, 40, 0.7) 0%, rgba(4, 13, 25, 0.56) 100%);
+    linear-gradient(180deg, rgba(var(--rgb-surface-stat), 0.7) 0%, rgba(var(--rgb-surface-stat-deep), 0.56) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(216, 247, 255, 0.12),
-    inset 0 0 28px rgba(0, 0, 0, 0.36),
-    0 12px 26px rgba(0, 0, 0, 0.26);
+    inset 0 1px 0 rgba(var(--rgb-cyan-core), 0.12),
+    inset 0 0 28px rgba(var(--rgb-black), 0.36),
+    0 12px 26px rgba(var(--rgb-black), 0.26);
 }
 
 .vitals {
@@ -111,8 +111,8 @@
   align-items: center;
   gap: 2px;
   min-width: 26px;
-  color: var(--cyan-core);
-  filter: drop-shadow(0 0 5px rgba(51, 200, 255, 0.5));
+  color: var(--color-cyan-core);
+  filter: drop-shadow(0 0 5px rgba(var(--rgb-cyan), 0.5));
 }
 
 .vitalGlyph svg {
@@ -121,11 +121,11 @@
 }
 
 .vitalGlyph span {
-  font-size: 9.5px;
+  font-size: var(--text-xs);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.1em;
-  text-shadow: 0 0 8px rgba(51, 200, 255, 0.62);
+  text-shadow: 0 0 8px rgba(var(--rgb-cyan), 0.62);
 }
 
 .vitalGauge {
@@ -142,21 +142,21 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.05em;
-  color: var(--cyan-core);
+  color: var(--color-cyan-core);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .reading strong {
   font-weight: 700;
-  color: #f2fcff;
+  color: var(--color-text-reading);
 }
 
 .reading span {
   margin-left: 1px;
   font-size: 0.84em;
   font-weight: 500;
-  color: var(--text-dim);
+  color: var(--color-text-dim);
 }
 
 .fatigue {
@@ -165,8 +165,8 @@
   align-items: center;
   gap: 4px;
   padding-left: 2px;
-  color: var(--cyan-core);
-  filter: drop-shadow(0 0 5px rgba(51, 200, 255, 0.48));
+  color: var(--color-cyan-core);
+  filter: drop-shadow(0 0 5px rgba(var(--rgb-cyan), 0.48));
 }
 
 .fatigue > svg {
@@ -175,13 +175,13 @@
 }
 
 .fatigueText {
-  font-size: 9.5px;
+  font-size: var(--text-xs);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0.08em;
   white-space: nowrap;
-  color: var(--cyan-core);
-  text-shadow: 0 0 8px rgba(51, 200, 255, 0.62);
+  color: var(--color-cyan-core);
+  text-shadow: 0 0 8px rgba(var(--rgb-cyan), 0.62);
 }
 
 .fatigueText strong {
@@ -216,7 +216,7 @@
   justify-content: center;
   min-height: 96px;
   padding-left: 14px;
-  border-left: 1px solid rgba(108, 228, 255, 0.2);
+  border-left: 1px solid rgba(var(--rgb-cyan-bright), 0.2);
 }
 
 .attrOrnament {
@@ -235,7 +235,7 @@
 .attrOrnament circle,
 .attrOrnament path {
   fill: none;
-  stroke: rgba(108, 228, 255, 0.66);
+  stroke: rgba(var(--rgb-cyan-bright), 0.66);
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
 }
@@ -255,8 +255,8 @@
   flex: none;
   width: 26px;
   height: 26px;
-  color: var(--cyan-core);
-  filter: drop-shadow(0 0 5px rgba(51, 200, 255, 0.55));
+  color: var(--color-cyan-core);
+  filter: var(--glow-drop-icon);
 }
 
 .attrIcon svg {
@@ -268,8 +268,8 @@
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.11em;
-  color: var(--cyan-bright);
-  text-shadow: 0 0 9px rgba(51, 200, 255, 0.44);
+  color: var(--color-cyan-bright);
+  text-shadow: 0 0 9px rgba(var(--rgb-cyan), 0.44);
 }
 
 .attrValue {
@@ -279,10 +279,10 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.02em;
-  color: #f6fdff;
+  color: var(--color-text-attribute);
   text-shadow:
-    0 0 12px rgba(216, 247, 255, 0.74),
-    0 0 26px rgba(51, 200, 255, 0.48);
+    0 0 12px rgba(var(--rgb-cyan-core), 0.74),
+    0 0 26px rgba(var(--rgb-cyan), 0.48);
   font-variant-numeric: tabular-nums;
 }
 
@@ -302,7 +302,7 @@
 @container status (max-width: 380px) {
   .body {
     min-height: 0;
-    padding: 0 19px 20px;
+    padding: 0 19px var(--space-5);
   }
 
   .hero {
@@ -316,7 +316,7 @@
 
   .levelLabel {
     margin-top: 8px;
-    font-size: 11px;
+    font-size: var(--text-sm);
     letter-spacing: 0.28em;
   }
 
@@ -331,7 +331,7 @@
   }
 
   .inset {
-    background: linear-gradient(180deg, rgba(8, 23, 40, 0.76) 0%, rgba(4, 13, 25, 0.64) 100%);
+    background: linear-gradient(180deg, rgba(var(--rgb-surface-stat), 0.76) 0%, rgba(var(--rgb-surface-stat-deep), 0.64) 100%);
   }
 
   .vitals {
@@ -353,7 +353,7 @@
   }
 
   .vitalGlyph span {
-    font-size: 8.5px;
+    font-size: var(--text-2xs);
   }
 
   .reading {
@@ -366,7 +366,7 @@
   }
 
   .fatigueText {
-    font-size: 8.5px;
+    font-size: var(--text-2xs);
     letter-spacing: 0.04em;
   }
 
@@ -456,7 +456,7 @@
 
   .attributes {
     min-height: 126px;
-    padding: 13px 18px 12px;
+    padding: 13px 18px var(--space-3);
   }
 
   .attrCol {

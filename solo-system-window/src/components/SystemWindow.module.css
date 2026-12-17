@@ -38,7 +38,7 @@
 .stageWrap {
   position: relative;
   z-index: 1;
-  padding: 8px clamp(36px, 3.1vw, 48px) 24px;
+  padding: var(--space-2) clamp(36px, 3.1vw, 48px) var(--space-6);
   transform-style: preserve-3d;
 }
 
@@ -71,14 +71,14 @@
     linear-gradient(
       180deg,
       rgba(11, 30, 52, 0.86) 0%,
-      rgba(5, 16, 30, 0.92) 36%,
+      rgba(var(--rgb-surface-deep), var(--alpha-glass-rise)) 36%,
       rgba(2, 8, 17, 0.95) 100%
     );
   box-shadow:
-    inset 0 1px 0 rgba(216, 247, 255, 0.18),
-    inset 0 0 90px rgba(0, 0, 0, 0.58),
-    0 32px 70px rgba(0, 0, 0, 0.58),
-    0 0 70px rgba(28, 125, 255, 0.16);
+    inset 0 1px 0 rgba(var(--rgb-cyan-core), 0.18),
+    inset 0 0 90px rgba(var(--rgb-black), 0.58),
+    0 32px 70px rgba(var(--rgb-black), 0.58),
+    0 0 70px rgba(var(--rgb-blue-deep), 0.16);
 }
 
 .slab::before {
@@ -89,8 +89,8 @@
   background-size: 370px 370px;
   background-position: center top;
   opacity: 0.2;
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, var(--color-black) 0%, rgba(var(--rgb-black), 0.55) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, var(--color-black) 0%, rgba(var(--rgb-black), 0.55) 55%, transparent 100%);
   pointer-events: none;
 }
 
@@ -102,11 +102,11 @@
     linear-gradient(
       112deg,
       transparent 18%,
-      rgba(108, 228, 255, 0.055) 26%,
-      rgba(108, 228, 255, 0.02) 35%,
+      rgba(var(--rgb-cyan-bright), 0.055) 26%,
+      rgba(var(--rgb-cyan-bright), 0.02) 35%,
       transparent 46%
     ),
-    radial-gradient(80% 60% at 50% 110%, rgba(12, 74, 138, 0.24), transparent 68%);
+    radial-gradient(80% 60% at 50% 110%, rgba(var(--rgb-glow-deep), 0.24), transparent 68%);
   pointer-events: none;
 }
 
@@ -115,9 +115,9 @@
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(30% 44% at 8% 38%, rgba(51, 200, 255, 0.18), transparent 74%),
-    radial-gradient(30% 44% at 92% 58%, rgba(51, 200, 255, 0.16), transparent 74%),
-    radial-gradient(46% 36% at 50% 4%, rgba(51, 200, 255, 0.16), transparent 76%);
+    radial-gradient(30% 44% at 8% 38%, rgba(var(--rgb-cyan), 0.18), transparent 74%),
+    radial-gradient(30% 44% at 92% 58%, rgba(var(--rgb-cyan), 0.16), transparent 74%),
+    radial-gradient(46% 36% at 50% 4%, rgba(var(--rgb-cyan), 0.16), transparent 76%);
   pointer-events: none;
 }
 
@@ -128,7 +128,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 6px rgba(51, 200, 255, 0.32));
+  filter: drop-shadow(0 0 6px rgba(var(--rgb-cyan), 0.32));
 }
 
 /* --- Deck: 3 floating panels in grid areas ------------------------------ */
@@ -144,7 +144,7 @@
   grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.08fr) minmax(0, 1.02fr);
   grid-template-areas: 'skills quest status';
   align-items: stretch;
-  gap: clamp(20px, 1.9vw, 30px);
+  gap: clamp(var(--space-5), 1.9vw, 30px);
   transform-style: preserve-3d;
 }
 
@@ -244,8 +244,8 @@
   height: 210px;
   background: radial-gradient(
     56% 72% at 50% 0%,
-    rgba(108, 228, 255, 0.28) 0%,
-    rgba(51, 200, 255, 0.12) 32%,
+    rgba(var(--rgb-cyan-bright), 0.28) 0%,
+    rgba(var(--rgb-cyan), 0.12) 32%,
     transparent 72%
   );
   mix-blend-mode: screen;
@@ -273,9 +273,9 @@
   inset: 0;
   background: radial-gradient(
     50% 48% at 50% 48%,
-    rgba(216, 247, 255, 0.8) 0%,
-    rgba(108, 228, 255, 0.4) 28%,
-    rgba(28, 125, 255, 0.16) 55%,
+    rgba(var(--rgb-cyan-core), 0.8) 0%,
+    rgba(var(--rgb-cyan-bright), 0.4) 28%,
+    rgba(var(--rgb-blue-deep), 0.16) 55%,
     transparent 78%
   );
   mix-blend-mode: screen;
@@ -284,17 +284,17 @@
 .pulseRing {
   position: absolute;
   inset: 12% 8%;
-  border: 2px solid rgba(140, 236, 255, 0.9);
+  border: 2px solid rgba(var(--rgb-cyan-ring), 0.9);
   border-radius: 46%;
   box-shadow:
-    0 0 24px rgba(51, 200, 255, 0.85),
-    inset 0 0 26px rgba(51, 200, 255, 0.45),
-    0 0 80px rgba(28, 125, 255, 0.54);
+    0 0 24px rgba(var(--rgb-cyan), 0.85),
+    inset 0 0 26px rgba(var(--rgb-cyan), 0.45),
+    0 0 80px rgba(var(--rgb-blue-deep), 0.54);
 }
 
 .pulseRingLate {
   border-width: 1.2px;
-  border-color: rgba(216, 247, 255, 0.68);
+  border-color: rgba(var(--rgb-cyan-core), 0.68);
 }
 
 .pulseCore {
@@ -307,9 +307,9 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(108, 228, 255, 0.6) 18%,
-    rgba(28, 125, 255, 0.22) 44%,
+    rgba(var(--rgb-white), 0.95) 0%,
+    rgba(var(--rgb-cyan-bright), 0.6) 18%,
+    rgba(var(--rgb-blue-deep), 0.22) 44%,
     transparent 70%
   );
   mix-blend-mode: screen;
@@ -324,12 +324,12 @@
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(108, 228, 255, 0.14) 34%,
-    rgba(216, 247, 255, 0.66) 56%,
-    rgba(108, 228, 255, 0.18) 64%,
+    rgba(var(--rgb-cyan-bright), 0.14) 34%,
+    rgba(var(--rgb-cyan-core), 0.66) 56%,
+    rgba(var(--rgb-cyan-bright), 0.18) 64%,
     transparent 100%
   );
-  box-shadow: 0 0 30px rgba(51, 200, 255, 0.4);
+  box-shadow: 0 0 30px rgba(var(--rgb-cyan), 0.4);
   mix-blend-mode: screen;
 }
 
@@ -344,7 +344,7 @@
   }
 
   .stageWrap {
-    padding: 6px 26px 20px;
+    padding: 6px 26px var(--space-5);
   }
 
   .deck {
@@ -353,7 +353,7 @@
     grid-template-areas:
       'quest quest'
       'skills status';
-    gap: clamp(22px, 3vw, 32px);
+    gap: clamp(22px, 3vw, var(--space-7));
   }
 
   .layerSkills,
@@ -377,7 +377,7 @@
   }
 
   .stageWrap {
-    padding: 5px 18px 16px;
+    padding: 5px 18px var(--space-4);
   }
 
   .deck {

@@ -15,18 +15,18 @@ interface TrapezoidGeometry {
 const TRAPEZOID: Record<'status' | 'skills', TrapezoidGeometry> = {
   status: {
     outline: 'M0.8 1H99.2L95.6 99H4.4Z',
-    outerStroke: 'rgba(206, 242, 255, 0.72)',
+    outerStroke: 'rgba(var(--rgb-cyan-line), 0.72)',
     outerWidth: '1.3',
     inner: 'M4 6H96L93.3 93H6.7Z',
-    innerStroke: 'rgba(108, 228, 255, 0.34)',
+    innerStroke: 'rgba(var(--rgb-cyan-bright), 0.34)',
     ticks: 'M6 99h8M86 99h8',
   },
   skills: {
     outline: 'M0.8 1H99.2L95.8 99H4.2Z',
-    outerStroke: 'rgba(206, 242, 255, 0.68)',
+    outerStroke: 'rgba(var(--rgb-cyan-line), 0.68)',
     outerWidth: '1.25',
     inner: 'M4.2 6H95.8L93.2 93H6.8Z',
-    innerStroke: 'rgba(108, 228, 255, 0.32)',
+    innerStroke: 'rgba(var(--rgb-cyan-bright), 0.32)',
   },
 };
 
@@ -69,7 +69,7 @@ export function PanelTitle({ variant, titleId, title }: PanelTitleProps) {
           {geometry.ticks ? (
             <path
               d={geometry.ticks}
-              stroke="rgba(216, 247, 255, 0.85)"
+              stroke="rgba(var(--rgb-cyan-core), 0.85)"
               strokeWidth="1.6"
               vectorEffect="non-scaling-stroke"
             />

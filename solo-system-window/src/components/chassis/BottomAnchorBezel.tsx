@@ -27,29 +27,29 @@ export function BottomAnchorBezel() {
       >
         <defs>
           <linearGradient id={metal} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2a5274" />
-            <stop offset="0.16" stopColor="#12304d" />
-            <stop offset="0.5" stopColor="#081829" />
-            <stop offset="0.82" stopColor="#040c17" />
-            <stop offset="1" stopColor="#0f2c46" />
+            <stop offset="0" stopColor="var(--color-bezel-rim-1)" />
+            <stop offset="0.16" stopColor="var(--color-bezel-rim-2)" />
+            <stop offset="0.5" stopColor="var(--color-bezel-rim-3)" />
+            <stop offset="0.82" stopColor="var(--color-bezel-rim-4)" />
+            <stop offset="1" stopColor="var(--color-bezel-rim-5)" />
           </linearGradient>
           <linearGradient id={metalLow} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1d4264" />
-            <stop offset="0.3" stopColor="#0c2239" />
-            <stop offset="0.76" stopColor="#06111f" />
-            <stop offset="1" stopColor="#0b2239" />
+            <stop offset="0" stopColor="var(--color-bezel-plate-1)" />
+            <stop offset="0.3" stopColor="var(--color-bezel-plate-2)" />
+            <stop offset="0.76" stopColor="var(--color-bezel-plate-3)" />
+            <stop offset="1" stopColor="var(--color-bezel-plate-4)" />
           </linearGradient>
           <linearGradient id={edge} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#33c8ff" stopOpacity="0.08" />
-            <stop offset="0.16" stopColor="#6ce4ff" stopOpacity="0.86" />
-            <stop offset="0.5" stopColor="#d8f7ff" stopOpacity="1" />
-            <stop offset="0.84" stopColor="#6ce4ff" stopOpacity="0.86" />
-            <stop offset="1" stopColor="#33c8ff" stopOpacity="0.08" />
+            <stop offset="0" stopColor="var(--color-cyan)" stopOpacity="0.08" />
+            <stop offset="0.16" stopColor="var(--color-cyan-bright)" stopOpacity="0.86" />
+            <stop offset="0.5" stopColor="var(--color-cyan-core)" stopOpacity="1" />
+            <stop offset="0.84" stopColor="var(--color-cyan-bright)" stopOpacity="0.86" />
+            <stop offset="1" stopColor="var(--color-cyan)" stopOpacity="0.08" />
           </linearGradient>
           <radialGradient id={core} cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="#d8f7ff" stopOpacity="0.92" />
-            <stop offset="0.5" stopColor="#33c8ff" stopOpacity="0.56" />
-            <stop offset="1" stopColor="#33c8ff" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--color-cyan-core)" stopOpacity="0.92" />
+            <stop offset="0.5" stopColor="var(--color-cyan)" stopOpacity="0.56" />
+            <stop offset="1" stopColor="var(--color-cyan)" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -72,48 +72,48 @@ export function BottomAnchorBezel() {
         <path
           className={styles.rim}
           d="M38 16.5H1362"
-          stroke="rgba(108, 228, 255, 0.22)"
+          stroke="rgba(var(--rgb-cyan-bright), 0.22)"
           strokeWidth="1"
         />
         <path
           className={styles.rim}
           d="M20 18 36 33H103M1380 18 1364 33H1297"
-          stroke="rgba(108, 228, 255, 0.58)"
+          stroke="rgba(var(--rgb-cyan-bright), 0.58)"
           strokeWidth="1.2"
         />
 
         {/* angular cutouts + vents (mirrored) */}
         <g>
-          <path d="M62 12H128L137 19 128 26H84L72 21Z" fill="#02060d" stroke="rgba(108, 228, 255, 0.32)" strokeWidth="1" />
-          <path d="M168 12H230L247 23H188L176 18Z" fill="#02060d" stroke="rgba(108, 228, 255, 0.26)" strokeWidth="1" />
-          <g fill="rgba(108, 228, 255, 0.5)">
+          <path d="M62 12H128L137 19 128 26H84L72 21Z" fill="var(--color-surface-inset)" stroke="rgba(var(--rgb-cyan-bright), 0.32)" strokeWidth="1" />
+          <path d="M168 12H230L247 23H188L176 18Z" fill="var(--color-surface-inset)" stroke="rgba(var(--rgb-cyan-bright), 0.26)" strokeWidth="1" />
+          <g fill="rgba(var(--rgb-cyan-bright), 0.5)">
             <rect x="276" y="12" width="5" height="12" rx="1" />
             <rect x="286" y="12" width="5" height="12" rx="1" />
             <rect x="296" y="12" width="5" height="12" rx="1" />
             <rect x="306" y="12" width="5" height="12" rx="1" />
             <rect x="316" y="12" width="5" height="12" rx="1" />
             <rect x="326" y="12" width="5" height="12" rx="1" />
-            <rect x="348" y="12" width="18" height="12" rx="1" fill="rgba(108, 228, 255, 0.28)" />
+            <rect x="348" y="12" width="18" height="12" rx="1" fill="rgba(var(--rgb-cyan-bright), 0.28)" />
           </g>
-          <path d="M72 21H128M190 18H246" stroke="rgba(216, 247, 255, 0.36)" strokeWidth="1" />
-          <circle cx="152" cy="16" r="1.8" fill="rgba(216, 247, 255, 0.82)" />
-          <circle cx="378" cy="16" r="1.8" fill="rgba(216, 247, 255, 0.82)" />
+          <path d="M72 21H128M190 18H246" stroke="rgba(var(--rgb-cyan-core), 0.36)" strokeWidth="1" />
+          <circle cx="152" cy="16" r="1.8" fill="rgba(var(--rgb-cyan-core), 0.82)" />
+          <circle cx="378" cy="16" r="1.8" fill="rgba(var(--rgb-cyan-core), 0.82)" />
         </g>
         <g transform="translate(1400 0) scale(-1 1)">
-          <path d="M62 12H128L137 19 128 26H84L72 21Z" fill="#02060d" stroke="rgba(108, 228, 255, 0.32)" strokeWidth="1" />
-          <path d="M168 12H230L247 23H188L176 18Z" fill="#02060d" stroke="rgba(108, 228, 255, 0.26)" strokeWidth="1" />
-          <g fill="rgba(108, 228, 255, 0.5)">
+          <path d="M62 12H128L137 19 128 26H84L72 21Z" fill="var(--color-surface-inset)" stroke="rgba(var(--rgb-cyan-bright), 0.32)" strokeWidth="1" />
+          <path d="M168 12H230L247 23H188L176 18Z" fill="var(--color-surface-inset)" stroke="rgba(var(--rgb-cyan-bright), 0.26)" strokeWidth="1" />
+          <g fill="rgba(var(--rgb-cyan-bright), 0.5)">
             <rect x="276" y="12" width="5" height="12" rx="1" />
             <rect x="286" y="12" width="5" height="12" rx="1" />
             <rect x="296" y="12" width="5" height="12" rx="1" />
             <rect x="306" y="12" width="5" height="12" rx="1" />
             <rect x="316" y="12" width="5" height="12" rx="1" />
             <rect x="326" y="12" width="5" height="12" rx="1" />
-            <rect x="348" y="12" width="18" height="12" rx="1" fill="rgba(108, 228, 255, 0.28)" />
+            <rect x="348" y="12" width="18" height="12" rx="1" fill="rgba(var(--rgb-cyan-bright), 0.28)" />
           </g>
-          <path d="M72 21H128M190 18H246" stroke="rgba(216, 247, 255, 0.36)" strokeWidth="1" />
-          <circle cx="152" cy="16" r="1.8" fill="rgba(216, 247, 255, 0.82)" />
-          <circle cx="378" cy="16" r="1.8" fill="rgba(216, 247, 255, 0.82)" />
+          <path d="M72 21H128M190 18H246" stroke="rgba(var(--rgb-cyan-core), 0.36)" strokeWidth="1" />
+          <circle cx="152" cy="16" r="1.8" fill="rgba(var(--rgb-cyan-core), 0.82)" />
+          <circle cx="378" cy="16" r="1.8" fill="rgba(var(--rgb-cyan-core), 0.82)" />
         </g>
 
         {/* stepped middle tier */}
@@ -132,13 +132,13 @@ export function BottomAnchorBezel() {
         <path
           className={styles.rim}
           d="M170 55.5H352M1048 55.5H1230"
-          stroke="rgba(108, 228, 255, 0.56)"
+          stroke="rgba(var(--rgb-cyan-bright), 0.56)"
           strokeWidth="1.1"
         />
         <path
           className={styles.rim}
           d="M126 40.5H240M1160 40.5H1274"
-          stroke="rgba(216, 247, 255, 0.42)"
+          stroke="rgba(var(--rgb-cyan-core), 0.42)"
           strokeWidth="1"
         />
 
@@ -158,27 +158,27 @@ export function BottomAnchorBezel() {
         <path
           className={styles.rim}
           d="M406 73.9H994"
-          stroke="rgba(108, 228, 255, 0.38)"
+          stroke="rgba(var(--rgb-cyan-bright), 0.38)"
           strokeWidth="1"
         />
 
         {/* hot centre slit + flanking strokes */}
-        <rect x="472" y="59" width="456" height="6" rx="3" fill="rgba(51, 200, 255, 0.22)" />
-        <rect x="506" y="60.7" width="388" height="2.6" rx="1.3" fill="#e8fbff" />
-        <path d="M420 62H492M908 62H980" stroke="#6ce4ff" strokeWidth="1.4" opacity="0.8" />
-        <path d="M454 62 462 58 470 62 462 66Z M930 62 938 58 946 62 938 66Z" fill="rgba(216, 247, 255, 0.7)" />
+        <rect x="472" y="59" width="456" height="6" rx="3" fill="rgba(var(--rgb-cyan), 0.22)" />
+        <rect x="506" y="60.7" width="388" height="2.6" rx="1.3" fill="var(--color-text-pale)" />
+        <path d="M420 62H492M908 62H980" stroke="var(--color-cyan-bright)" strokeWidth="1.4" opacity="0.8" />
+        <path d="M454 62 462 58 470 62 462 66Z M930 62 938 58 946 62 938 66Z" fill="rgba(var(--rgb-cyan-core), 0.7)" />
         <path
           d="M352 62H374M1026 62H1048"
-          stroke="rgba(108, 228, 255, 0.65)"
+          stroke="rgba(var(--rgb-cyan-bright), 0.65)"
           strokeWidth="1.4"
         />
         <path
           d="M280 62H316M1084 62H1120"
-          stroke="rgba(108, 228, 255, 0.32)"
+          stroke="rgba(var(--rgb-cyan-bright), 0.32)"
           strokeWidth="1.2"
         />
-        <circle cx="330" cy="62" r="2" fill="#d8f7ff" />
-        <circle cx="1070" cy="62" r="2" fill="#d8f7ff" />
+        <circle cx="330" cy="62" r="2" fill="var(--color-cyan-core)" />
+        <circle cx="1070" cy="62" r="2" fill="var(--color-cyan-core)" />
       </svg>
     </div>
   );

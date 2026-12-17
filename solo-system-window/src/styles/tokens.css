@@ -1,27 +1,157 @@
 /* ==========================================================================
-   SOLO SYSTEM — design tokens & shared hologram primitives
-   Tune the rig from here: tilt, depth, rail/bezel height, glow, scanline.
+   SOLO SYSTEM — semantic design tokens & shared hologram primitives
+   Tune the rig from here: palette, alpha roles, glows, type, spacing, tilt,
+   depth ladder, rail/bezel height, scanline.
    ========================================================================== */
 
 :root {
-  /* --- Void & surfaces -------------------------------------------------- */
-  --void: #03060c;
-  --glass: rgba(8, 20, 34, 0.82);
+  /* --- Palette: primary hues ------------------------------------------- */
+  --color-void: #03060c;
+  --color-cyan: #33c8ff;
+  --color-cyan-bright: #6ce4ff;
+  --color-cyan-soft: #8ceaff;
+  --color-cyan-core: #d8f7ff;
+  --color-cyan-ice: #a6efff;
+  --color-cyan-ice-bright: #c4f5ff;
+  --color-cyan-hover: #55d6ff;
+  --color-cyan-hover-deep: #25a9ef;
+  --color-cyan-deep: #1b9de2;
+  --color-cyan-check: #9cecff;
+  --color-cyan-check-deep: #1895d8;
+  --color-blue-deep: #1c7dff;
+  --color-blue-abyss: #0b3f92;
+  --color-danger: #ff4d5a;
+  --color-white: #ffffff;
+  --color-black: #000000;
 
-  /* --- Hologram palette ------------------------------------------------ */
-  --cyan: #33c8ff;
-  --cyan-bright: #6ce4ff;
-  --cyan-core: #d8f7ff;
-  --danger: #ff4d5a;
+  /* --- Palette: text & ink --------------------------------------------- */
+  --color-text: #e9f8ff;
+  --color-text-soft: #bad8e8;
+  --color-text-dim: #7ea3ba;
+  --color-text-strong: #f4fdff;
+  --color-text-pale: #e8fbff;
+  --color-text-subtitle: #dcf3ff;
+  --color-text-warning-lead: #effbff;
+  --color-text-skill: #ecf9ff;
+  --color-text-reading: #f2fcff;
+  --color-text-attribute: #f6fdff;
+  --color-ink: #03131f;
+  --color-ink-deep: #020c16;
 
-  /* --- Text ------------------------------------------------------------ */
-  --text: #e9f8ff;
-  --text-soft: #bad8e8;
-  --text-dim: #7ea3ba;
+  /* --- Palette: surfaces & chassis art materials ----------------------- */
+  --color-void-high: #081729;
+  --color-void-mid: #040b15;
+  --color-surface-inset: #02060d;
+  --color-surface-abyss: #030a14;
+  --color-hull-rim: #2a4d6d;
+  --color-hull-upper: #10263f;
+  --color-hull-upper-deep: #071526;
+  --color-hull-lower: #081a2e;
+  --color-hull-lower-rim: #1c4867;
+  --color-hull-inset-top: #0b1f36;
+  --color-hull-inset-upper: #06121f;
+  --color-hull-inset-deep: #02070e;
+  --color-hull-inset-low: #071b2f;
+  --color-bezel-rim-1: #2a5274;
+  --color-bezel-rim-2: #12304d;
+  --color-bezel-rim-3: #081829;
+  --color-bezel-rim-4: #040c17;
+  --color-bezel-rim-5: #0f2c46;
+  --color-bezel-plate-1: #1d4264;
+  --color-bezel-plate-2: #0c2239;
+  --color-bezel-plate-3: #06111f;
+  --color-bezel-plate-4: #0b2239;
+
+  /* --- Meter ramp ------------------------------------------------------ */
+  --color-bar-hp-start: #1688cc;
+  --color-bar-hp-end: #effcff;
+  --color-bar-mp-start: #176dcc;
+  --color-bar-mp-mid: #39b9ff;
+  --color-bar-mp-bright: #8fe6ff;
+
+  /* --- RGB channels for alpha compositions ----------------------------- */
+  --rgb-cyan: 51, 200, 255;
+  --rgb-cyan-bright: 108, 228, 255;
+  --rgb-cyan-core: 216, 247, 255;
+  --rgb-cyan-line: 206, 242, 255;
+  --rgb-cyan-pale: 176, 232, 255;
+  --rgb-cyan-edge: 140, 226, 255;
+  --rgb-cyan-frame: 140, 232, 255;
+  --rgb-cyan-idle: 140, 222, 255;
+  --rgb-cyan-ring: 140, 236, 255;
+  --rgb-blue-deep: 28, 125, 255;
+  --rgb-blue-electric: 72, 214, 255;
+  --rgb-blue-glow: 31, 146, 224;
+  --rgb-blue-beacon: 30, 146, 224;
+  --rgb-blue-mid: 11, 56, 118;
+  --rgb-blue-veil: 22, 94, 166;
+  --rgb-glass-top: 12, 31, 51;
+  --rgb-glass-mid: 7, 19, 34;
+  --rgb-glass-low: 4, 12, 22;
+  --rgb-danger: 255, 77, 90;
+  --rgb-text-dim: 126, 163, 186;
+  --rgb-text-warning: 232, 247, 255;
+  --rgb-white: 255, 255, 255;
+  --rgb-black: 0, 0, 0;
+  --rgb-void: 3, 6, 12;
+  --rgb-panel: 8, 20, 34;
+  --rgb-void-deep: 1, 3, 8;
+  --rgb-void-deeper: 2, 5, 11;
+  --rgb-surface-abyss: 3, 10, 20;
+  --rgb-surface-base: 5, 15, 28;
+  --rgb-surface-deep: 5, 16, 30;
+  --rgb-surface-row: 5, 14, 26;
+  --rgb-surface-nodes: 3, 12, 24;
+  --rgb-surface-card: 4, 14, 26;
+  --rgb-surface-panel: 2, 8, 16;
+  --rgb-surface-stat: 8, 23, 40;
+  --rgb-surface-stat-deep: 4, 13, 25;
+  --rgb-surface-raised: 14, 38, 63;
+  --rgb-glow-deep: 12, 74, 138;
+
+  /* --- Alpha roles ----------------------------------------------------- */
+  --alpha-glass-veil: 0.82;
+  --alpha-glass-dim: 0.5;
+  --alpha-glass-rise: 0.92;
+  --alpha-line-faint: 0.14;
+  --alpha-line-hairline: 0.15;
+  --alpha-line-soft: 0.22;
+  --alpha-line-mid: 0.42;
+  --alpha-line-strong: 0.58;
+
+  --color-panel: rgba(var(--rgb-panel), var(--alpha-glass-veil));
+
+  /* --- Glows & shadows ------------------------------------------------- */
+  --glow-drop-icon: drop-shadow(0 0 5px rgba(var(--rgb-cyan), 0.55));
+  --glow-text-title:
+    0 0 10px rgba(var(--rgb-cyan), 0.9),
+    0 0 26px rgba(var(--rgb-cyan), 0.46);
+  --glow-text-label: 0 0 9px rgba(var(--rgb-cyan), 0.42);
+  --glow-box-hover:
+    0 0 18px rgba(var(--rgb-cyan), 0.16),
+    inset 0 0 12px rgba(var(--rgb-cyan), 0.06);
+  --glow-box-claimed:
+    inset 0 0 16px rgba(var(--rgb-cyan), 0.15),
+    0 0 18px rgba(var(--rgb-cyan), 0.16);
+  --glow-box-hairline: inset 0 1px 0 rgba(var(--rgb-cyan-core), 0.05);
 
   /* --- Type ------------------------------------------------------------ */
   --font-ui: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Rajdhani', 'Chakra Petch', 'Segoe UI', sans-serif;
+  --text-2xs: 8.5px;
+  --text-xs: 9.5px;
+  --text-sm: 11px;
+  --text-md: 13px;
+  --text-lg: 15px;
+
+  /* --- Spacing --------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
 
   /* --- 2.5D rig geometry ---------------------------------------------- */
   --stage-perspective: 1200px;
@@ -98,19 +228,19 @@
    No backdrop-filter: the glass reads as glass through layered gradients. */
 .holo-surface {
   position: relative;
-  background-color: var(--glass);
+  background-color: var(--color-panel);
   background-image:
-    radial-gradient(125% 72% at 50% -10%, rgba(51, 200, 255, 0.16), transparent 56%),
-    radial-gradient(78% 56% at 104% 102%, rgba(22, 94, 166, 0.15), transparent 62%),
+    radial-gradient(125% 72% at 50% -10%, rgba(var(--rgb-cyan), 0.16), transparent 56%),
+    radial-gradient(78% 56% at 104% 102%, rgba(var(--rgb-blue-veil), 0.15), transparent 62%),
     linear-gradient(
       156deg,
-      rgba(12, 31, 51, 0.76) 0%,
-      rgba(7, 19, 34, 0.62) 46%,
-      rgba(4, 12, 22, 0.78) 100%
+      rgba(var(--rgb-glass-top), 0.76) 0%,
+      rgba(var(--rgb-glass-mid), 0.62) 46%,
+      rgba(var(--rgb-glass-low), 0.78) 100%
     );
   box-shadow:
-    inset 0 1px 0 rgba(216, 247, 255, 0.16),
-    inset 0 0 52px rgba(0, 0, 0, 0.42);
+    inset 0 1px 0 rgba(var(--rgb-cyan-core), 0.16),
+    inset 0 0 52px rgba(var(--rgb-black), 0.42);
 }
 
 .holo-surface::before {
@@ -134,8 +264,8 @@
 .scanlines {
   background-image: repeating-linear-gradient(
     180deg,
-    rgba(216, 247, 255, var(--scanline-alpha)) 0,
-    rgba(216, 247, 255, var(--scanline-alpha)) 1px,
+    rgba(var(--rgb-cyan-core), var(--scanline-alpha)) 0,
+    rgba(var(--rgb-cyan-core), var(--scanline-alpha)) 1px,
     transparent 1px,
     transparent var(--scanline-size)
   );

@@ -123,16 +123,16 @@ export function SystemWindow({
                   >
                     <defs>
                       <linearGradient id={slabEdge} x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0" stopColor="#33c8ff" stopOpacity="0.2" />
-                        <stop offset="0.14" stopColor="#d8f7ff" stopOpacity="0.72" />
-                        <stop offset="0.5" stopColor="#6ce4ff" stopOpacity="0.42" />
-                        <stop offset="0.86" stopColor="#d8f7ff" stopOpacity="0.72" />
-                        <stop offset="1" stopColor="#33c8ff" stopOpacity="0.2" />
+                        <stop offset="0" stopColor="var(--color-cyan)" stopOpacity="0.2" />
+                        <stop offset="0.14" stopColor="var(--color-cyan-core)" stopOpacity="0.72" />
+                        <stop offset="0.5" stopColor="var(--color-cyan-bright)" stopOpacity="0.42" />
+                        <stop offset="0.86" stopColor="var(--color-cyan-core)" stopOpacity="0.72" />
+                        <stop offset="1" stopColor="var(--color-cyan)" stopOpacity="0.2" />
                       </linearGradient>
                       <radialGradient id={slabCore} cx="50%" cy="48%" r="52%">
-                        <stop offset="0" stopColor="#1c7dff" stopOpacity="0.2" />
-                        <stop offset="0.58" stopColor="#0b3f92" stopOpacity="0.08" />
-                        <stop offset="1" stopColor="#03060c" stopOpacity="0" />
+                        <stop offset="0" stopColor="var(--color-blue-deep)" stopOpacity="0.2" />
+                        <stop offset="0.58" stopColor="var(--color-blue-abyss)" stopOpacity="0.08" />
+                        <stop offset="1" stopColor="var(--color-void)" stopOpacity="0" />
                       </radialGradient>
                     </defs>
 
@@ -148,14 +148,14 @@ export function SystemWindow({
                     <path
                       d="M56 19H1344L1379 54V548L1352 597H48L21 548V54Z"
                       fill="none"
-                      stroke="rgba(108, 228, 255, 0.2)"
+                      stroke="rgba(var(--rgb-cyan-bright), 0.2)"
                       strokeWidth="1"
                       vectorEffect="non-scaling-stroke"
                     />
                     <path
                       d="M38 1.5H104M1296 1.5H1362L1398.5 38V92M1398.5 528V552L1362 618H1296M104 618H38L1.5 552V528M1.5 92V38L38 1.5"
                       fill="none"
-                      stroke="#d8f7ff"
+                      stroke="var(--color-cyan-core)"
                       strokeWidth="2.4"
                       opacity="0.82"
                       vectorEffect="non-scaling-stroke"
@@ -163,7 +163,7 @@ export function SystemWindow({
                     <path
                       d="M52 44H70M1330 44H1348M52 576H70M1330 576H1348"
                       fill="none"
-                      stroke="#6ce4ff"
+                      stroke="var(--color-cyan-bright)"
                       strokeWidth="1.6"
                       opacity="0.6"
                       vectorEffect="non-scaling-stroke"
@@ -171,12 +171,12 @@ export function SystemWindow({
                     <path
                       d="M664 1.5H736M440 618.5H960"
                       fill="none"
-                      stroke="#6ce4ff"
+                      stroke="var(--color-cyan-bright)"
                       strokeWidth="2"
                       opacity="0.5"
                       vectorEffect="non-scaling-stroke"
                     />
-                    <g fill="rgba(216, 247, 255, 0.7)">
+                    <g fill="rgba(var(--rgb-cyan-core), 0.7)">
                       <rect x="688" y="0" width="24" height="3" />
                       <rect x="688" y="617" width="24" height="3" />
                       <rect x="0" y="308" width="3" height="22" />

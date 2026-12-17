@@ -20,7 +20,7 @@ export default function App() {
               <path d="M12 1.8 21 7.2v9.6L12 22.2 3 16.8V7.2Z" stroke="currentColor" strokeWidth="1.5" />
               <path
                 d="M12 6 16.6 9v6L12 18l-4.6-3V9Z"
-                fill="rgba(51, 200, 255, 0.2)"
+                fill="rgba(var(--rgb-cyan), 0.2)"
                 stroke="currentColor"
                 strokeWidth="1.3"
               />

@@ -2,8 +2,8 @@
   position: absolute;
   z-index: 6;
   pointer-events: none;
-  color: var(--cyan-bright);
-  filter: drop-shadow(0 0 4px rgba(51, 200, 255, 0.42));
+  color: var(--color-cyan-bright);
+  filter: drop-shadow(0 0 4px rgba(var(--rgb-cyan), 0.42));
 }
 
 .standard {
@@ -12,7 +12,7 @@
 
 .heavy {
   width: 24px;
-  filter: drop-shadow(0 0 6px rgba(51, 200, 255, 0.55));
+  filter: drop-shadow(0 0 6px rgba(var(--rgb-cyan), 0.55));
 }
 
 .slim {
@@ -28,24 +28,24 @@
 }
 
 .shell {
-  fill: rgba(5, 15, 28, 0.9);
-  stroke: rgba(108, 228, 255, 0.72);
+  fill: rgba(var(--rgb-surface-base), 0.9);
+  stroke: rgba(var(--rgb-cyan-bright), 0.72);
   stroke-width: 1.15px;
   stroke-linejoin: miter;
   vector-effect: non-scaling-stroke;
 }
 
 .clamp {
-  fill: rgba(51, 200, 255, 0.18);
-  stroke: rgba(216, 247, 255, 0.88);
+  fill: rgba(var(--rgb-cyan), 0.18);
+  stroke: rgba(var(--rgb-cyan-core), 0.88);
   stroke-width: 1.15px;
   stroke-linejoin: miter;
   vector-effect: non-scaling-stroke;
 }
 
 .heavyInner {
-  fill: rgba(14, 38, 63, 0.6);
-  stroke: rgba(108, 228, 255, 0.34);
+  fill: rgba(var(--rgb-surface-raised), 0.6);
+  stroke: rgba(var(--rgb-cyan-bright), 0.34);
   stroke-width: 0.9px;
   stroke-linejoin: miter;
   vector-effect: non-scaling-stroke;
@@ -53,7 +53,7 @@
 
 .spine {
   fill: none;
-  stroke: var(--cyan-core);
+  stroke: var(--color-cyan-core);
   stroke-width: 1.7px;
   stroke-linecap: square;
   stroke-linejoin: miter;
@@ -62,7 +62,7 @@
 
 .trace {
   fill: none;
-  stroke: rgba(51, 200, 255, 0.62);
+  stroke: rgba(var(--rgb-cyan), 0.62);
   stroke-width: 0.95px;
   stroke-linecap: square;
   stroke-linejoin: miter;
@@ -71,7 +71,7 @@
 
 .teeth {
   fill: none;
-  stroke: var(--cyan-bright);
+  stroke: var(--color-cyan-bright);
   stroke-width: 1px;
   stroke-linecap: square;
   opacity: 0.8;
@@ -79,8 +79,8 @@
 }
 
 .nodes {
-  fill: var(--cyan-core);
-  stroke: rgba(3, 12, 24, 0.9);
+  fill: var(--color-cyan-core);
+  stroke: rgba(var(--rgb-surface-nodes), 0.9);
   stroke-width: 0.7px;
 }
 

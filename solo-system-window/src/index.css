@@ -12,7 +12,7 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--void);
+  background: var(--color-void);
 }
 
 html {
@@ -23,7 +23,7 @@ html {
 
 body {
   min-width: 320px;
-  color: var(--text);
+  color: var(--color-text);
   font-family: var(--font-ui);
   font-size: 16px;
   font-weight: 400;
@@ -65,12 +65,12 @@ svg {
 }
 
 ::selection {
-  background: rgba(51, 200, 255, 0.34);
-  color: #ffffff;
+  background: rgba(var(--rgb-cyan), 0.34);
+  color: var(--color-white);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cyan-core);
+  outline: 2px solid var(--color-cyan-core);
   outline-offset: 3px;
 }
 

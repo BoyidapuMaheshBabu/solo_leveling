@@ -6,7 +6,7 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 0 4px rgba(51, 200, 255, 0.32));
+  filter: drop-shadow(0 0 4px rgba(var(--rgb-cyan), 0.32));
 }
 
 .outline {
@@ -18,7 +18,7 @@
 
 .inner {
   fill: none;
-  stroke: rgba(108, 228, 255, 0.42);
+  stroke: rgba(var(--rgb-cyan-bright), var(--alpha-line-mid));
   stroke-width: 0.8px;
   stroke-dasharray: 1 0;
   opacity: 0.8;
@@ -26,7 +26,7 @@
 
 .corner {
   fill: none;
-  stroke: var(--cyan-core);
+  stroke: var(--color-cyan-core);
   stroke-width: 2.4px;
   stroke-linecap: square;
   stroke-linejoin: miter;
@@ -35,7 +35,7 @@
 
 .tick {
   fill: none;
-  stroke: var(--cyan-bright);
+  stroke: var(--color-cyan-bright);
   stroke-width: 1.2px;
   stroke-linecap: square;
   opacity: 0.7;

@@ -70,11 +70,11 @@ export function HoloFrame({ variant }: HoloFrameProps) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#d8f7ff" stopOpacity="0.95" />
-          <stop offset="0.28" stopColor="#6ce4ff" stopOpacity="0.7" />
-          <stop offset="0.62" stopColor="#33c8ff" stopOpacity="0.42" />
-          <stop offset="0.86" stopColor="#6ce4ff" stopOpacity="0.68" />
-          <stop offset="1" stopColor="#d8f7ff" stopOpacity="0.9" />
+          <stop offset="0" stopColor="var(--color-cyan-core)" stopOpacity="0.95" />
+          <stop offset="0.28" stopColor="var(--color-cyan-bright)" stopOpacity="0.7" />
+          <stop offset="0.62" stopColor="var(--color-cyan)" stopOpacity="0.42" />
+          <stop offset="0.86" stopColor="var(--color-cyan-bright)" stopOpacity="0.68" />
+          <stop offset="1" stopColor="var(--color-cyan-core)" stopOpacity="0.9" />
         </linearGradient>
       </defs>
 

@@ -94,8 +94,8 @@ export function QuestInfoPanel({
           aria-hidden="true"
           focusable="false"
         >
-          <path d="M2 1.5H138" stroke="#d8f7ff" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-          <path d="M16 5.2H124" stroke="#33c8ff" strokeWidth="1.1" vectorEffect="non-scaling-stroke" />
+          <path d="M2 1.5H138" stroke="var(--color-cyan-core)" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+          <path d="M16 5.2H124" stroke="var(--color-cyan)" strokeWidth="1.1" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
 

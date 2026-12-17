@@ -1,18 +1,18 @@
 .bar {
-  --fill-a: #1688cc;
-  --fill-b: #33c8ff;
-  --fill-c: #9cecff;
-  --fill-d: #effcff;
+  --fill-a: var(--color-bar-hp-start);
+  --fill-b: var(--color-cyan);
+  --fill-c: var(--color-cyan-check);
+  --fill-d: var(--color-bar-hp-end);
 
   width: 100%;
   min-width: 0;
 }
 
 .blue {
-  --fill-a: #176dcc;
-  --fill-b: #39b9ff;
-  --fill-c: #8fe6ff;
-  --fill-d: #e8fbff;
+  --fill-a: var(--color-bar-mp-start);
+  --fill-b: var(--color-bar-mp-mid);
+  --fill-c: var(--color-bar-mp-bright);
+  --fill-d: var(--color-text-pale);
 }
 
 .outer {
@@ -22,12 +22,12 @@
   width: 100%;
   height: 17px;
   padding: 2.5px;
-  border: 1.5px solid rgba(216, 247, 255, 0.88);
+  border: 1.5px solid rgba(var(--rgb-cyan-core), 0.88);
   border-radius: 999px;
   background: rgba(2, 9, 18, 0.7);
   box-shadow:
-    0 0 10px rgba(51, 200, 255, 0.28),
-    inset 0 0 7px rgba(51, 200, 255, 0.18);
+    0 0 10px rgba(var(--rgb-cyan), 0.28),
+    inset 0 0 7px rgba(var(--rgb-cyan), 0.18);
 }
 
 .inner {
@@ -36,8 +36,8 @@
   height: 100%;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(108, 228, 255, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(216, 247, 255, 0.32);
+  background: rgba(var(--rgb-cyan-bright), 0.08);
+  box-shadow: inset 0 0 0 1px rgba(var(--rgb-cyan-core), 0.32);
 }
 
 .fill {
@@ -51,7 +51,7 @@
     var(--fill-c) 72%,
     var(--fill-d) 100%
   );
-  box-shadow: 0 0 10px rgba(51, 200, 255, 0.68);
+  box-shadow: 0 0 10px rgba(var(--rgb-cyan), 0.68);
   transform-origin: left center;
 }
 
@@ -61,8 +61,8 @@
   border-radius: inherit;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.4) 0%,
-    rgba(255, 255, 255, 0.04) 45%,
+    rgba(var(--rgb-white), 0.4) 0%,
+    rgba(var(--rgb-white), 0.04) 45%,
     rgba(0, 6, 14, 0.28) 100%
   );
   pointer-events: none;
@@ -75,8 +75,8 @@
   width: 3px;
   height: 7px;
   border-radius: 2px;
-  background: var(--cyan-core);
-  box-shadow: 0 0 8px rgba(108, 228, 255, 0.9);
+  background: var(--color-cyan-core);
+  box-shadow: 0 0 8px rgba(var(--rgb-cyan-bright), 0.9);
   transform: translate(50%, -50%);
 }
 
@@ -88,6 +88,6 @@
   width: 3px;
   height: 7px;
   border-radius: 2px;
-  background: rgba(216, 247, 255, 0.8);
+  background: rgba(var(--rgb-cyan-core), 0.8);
   transform: translate(-50%, -50%);
 }

@@ -27,20 +27,20 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 5px rgba(51, 200, 255, 0.4));
+  filter: drop-shadow(0 0 5px rgba(var(--rgb-cyan), 0.4));
 }
 
 .shell {
-  fill: rgba(5, 14, 26, 0.64);
-  stroke: rgba(108, 228, 255, 0.58);
+  fill: rgba(var(--rgb-surface-row), 0.64);
+  stroke: rgba(var(--rgb-cyan-bright), var(--alpha-line-strong));
   stroke-width: 1.2px;
   stroke-linejoin: miter;
   vector-effect: non-scaling-stroke;
 }
 
 .clamp {
-  fill: rgba(51, 200, 255, 0.16);
-  stroke: rgba(216, 247, 255, 0.86);
+  fill: rgba(var(--rgb-cyan), 0.16);
+  stroke: rgba(var(--rgb-cyan-core), 0.86);
   stroke-width: 1.2px;
   stroke-linejoin: miter;
   vector-effect: non-scaling-stroke;
@@ -48,7 +48,7 @@
 
 .guide {
   fill: none;
-  stroke: rgba(108, 228, 255, 0.5);
+  stroke: rgba(var(--rgb-cyan-bright), 0.5);
   stroke-width: 1px;
   stroke-dasharray: 2 6;
   vector-effect: non-scaling-stroke;
@@ -56,7 +56,7 @@
 
 .trace {
   fill: none;
-  stroke: rgba(51, 200, 255, 0.48);
+  stroke: rgba(var(--rgb-cyan), 0.48);
   stroke-width: 1px;
   stroke-linejoin: miter;
   vector-effect: non-scaling-stroke;
@@ -64,7 +64,7 @@
 
 .spine {
   fill: none;
-  stroke: var(--cyan-core);
+  stroke: var(--color-cyan-core);
   stroke-width: 1.9px;
   stroke-linecap: square;
   stroke-linejoin: miter;
@@ -73,15 +73,15 @@
 
 .teeth {
   fill: none;
-  stroke: rgba(108, 228, 255, 0.74);
+  stroke: rgba(var(--rgb-cyan-bright), 0.74);
   stroke-width: 1.05px;
   stroke-linecap: square;
   vector-effect: non-scaling-stroke;
 }
 
 .nodes {
-  fill: var(--cyan-core);
-  stroke: rgba(3, 12, 24, 0.9);
+  fill: var(--color-cyan-core);
+  stroke: rgba(var(--rgb-surface-nodes), 0.9);
   stroke-width: 0.8px;
 }
 
@@ -93,8 +93,8 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(51, 200, 255, 0.58) 0%,
-    rgba(28, 125, 255, 0.24) 36%,
+    rgba(var(--rgb-cyan), 0.58) 0%,
+    rgba(var(--rgb-blue-deep), 0.24) 36%,
     transparent 70%
   );
   filter: blur(9px);

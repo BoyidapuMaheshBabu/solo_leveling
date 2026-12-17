@@ -15,8 +15,8 @@
   height: min(720px, 82vh);
   background: radial-gradient(
     ellipse at center,
-    rgba(28, 125, 255, 0.18) 0%,
-    rgba(12, 74, 138, 0.08) 42%,
+    rgba(var(--rgb-blue-deep), 0.18) 0%,
+    rgba(var(--rgb-glow-deep), 0.08) 42%,
     transparent 70%
   );
   filter: blur(14px);

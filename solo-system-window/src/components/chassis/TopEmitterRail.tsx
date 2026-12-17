@@ -46,57 +46,57 @@ export function TopEmitterRail({ pulseKey = 0 }: TopEmitterRailProps) {
       >
         <defs>
           <linearGradient id={edgeId} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#6ce4ff" stopOpacity="0.3" />
-            <stop offset="0.18" stopColor="#d8f7ff" stopOpacity="0.9" />
-            <stop offset="0.5" stopColor="#6ce4ff" stopOpacity="0.65" />
-            <stop offset="0.82" stopColor="#d8f7ff" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#6ce4ff" stopOpacity="0.3" />
+            <stop offset="0" stopColor="var(--color-cyan-bright)" stopOpacity="0.3" />
+            <stop offset="0.18" stopColor="var(--color-cyan-core)" stopOpacity="0.9" />
+            <stop offset="0.5" stopColor="var(--color-cyan-bright)" stopOpacity="0.65" />
+            <stop offset="0.82" stopColor="var(--color-cyan-core)" stopOpacity="0.9" />
+            <stop offset="1" stopColor="var(--color-cyan-bright)" stopOpacity="0.3" />
           </linearGradient>
         </defs>
         <path d="M23 1H1377" stroke={`url(#${edgeId})`} strokeWidth="1.2" />
         <path d="M23 53H1377" stroke={`url(#${edgeId})`} strokeWidth="1.4" />
-        <path d="M23 1 2 27 23 53" stroke="#8ceaff" strokeWidth="2.2" />
-        <path d="M1377 1 1398 27 1377 53" stroke="#8ceaff" strokeWidth="2.2" />
+        <path d="M23 1 2 27 23 53" stroke="var(--color-cyan-soft)" strokeWidth="2.2" />
+        <path d="M1377 1 1398 27 1377 53" stroke="var(--color-cyan-soft)" strokeWidth="2.2" />
         <path
           d="M46 9H78L86 17H118M46 45H82L90 37H126M1354 9H1322L1314 17H1282M1354 45H1318L1310 37H1274"
-          stroke="rgba(140, 226, 255, 0.5)"
+          stroke="rgba(var(--rgb-cyan-edge), 0.5)"
           strokeWidth="1.1"
         />
         <path
           d="M118 9H196M1204 45H1282M1282 9H1204M196 45H118"
-          stroke="rgba(140, 226, 255, 0.28)"
+          stroke="rgba(var(--rgb-cyan-edge), 0.28)"
           strokeWidth="1"
         />
-        <circle cx="46" cy="9" r="1.6" fill="#d8f7ff" />
-        <circle cx="46" cy="45" r="1.6" fill="#d8f7ff" />
-        <circle cx="1354" cy="9" r="1.6" fill="#d8f7ff" />
-        <circle cx="1354" cy="45" r="1.6" fill="#d8f7ff" />
+        <circle cx="46" cy="9" r="1.6" fill="var(--color-cyan-core)" />
+        <circle cx="46" cy="45" r="1.6" fill="var(--color-cyan-core)" />
+        <circle cx="1354" cy="9" r="1.6" fill="var(--color-cyan-core)" />
+        <circle cx="1354" cy="45" r="1.6" fill="var(--color-cyan-core)" />
       </svg>
 
       <svg className={styles.crest} viewBox="0 0 128 32" focusable="false">
         <path
           d="M16 2H112L126 16 112 30H16L2 16Z"
-          fill="rgba(5, 15, 28, 0.97)"
-          stroke="rgba(108, 228, 255, 0.78)"
+          fill="rgba(var(--rgb-surface-base), 0.97)"
+          stroke="rgba(var(--rgb-cyan-bright), 0.78)"
           strokeWidth="1.2"
         />
         <path
           d="M24 8H104L114 16 104 24H24L14 16Z"
           fill="none"
-          stroke="rgba(108, 228, 255, 0.34)"
+          stroke="rgba(var(--rgb-cyan-bright), 0.34)"
           strokeWidth="1"
         />
         <path
           d="M50 16 58 9H70L78 16 70 23H58Z"
-          fill="rgba(51, 200, 255, 0.22)"
-          stroke="#d8f7ff"
+          fill="rgba(var(--rgb-cyan), 0.22)"
+          stroke="var(--color-cyan-core)"
           strokeWidth="1.2"
         />
-        <path d="M60 12 64 16 60 20 56 16Z" fill="#d8f7ff" />
-        <path d="M34 16H46M82 16H94" stroke="#6ce4ff" strokeWidth="1.5" />
-        <circle cx="34" cy="16" r="1.6" fill="#6ce4ff" />
-        <circle cx="94" cy="16" r="1.6" fill="#6ce4ff" />
-        <path d="M112 8 118 8 122 12M16 24 10 24 6 20" fill="none" stroke="#6ce4ff" strokeWidth="1.1" opacity="0.7" />
+        <path d="M60 12 64 16 60 20 56 16Z" fill="var(--color-cyan-core)" />
+        <path d="M34 16H46M82 16H94" stroke="var(--color-cyan-bright)" strokeWidth="1.5" />
+        <circle cx="34" cy="16" r="1.6" fill="var(--color-cyan-bright)" />
+        <circle cx="94" cy="16" r="1.6" fill="var(--color-cyan-bright)" />
+        <path d="M112 8 118 8 122 12M16 24 10 24 6 20" fill="none" stroke="var(--color-cyan-bright)" strokeWidth="1.1" opacity="0.7" />
       </svg>
 
       {pulseKey > 0 && !reduceMotion && (

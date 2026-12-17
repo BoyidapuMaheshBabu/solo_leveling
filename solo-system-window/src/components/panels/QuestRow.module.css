@@ -7,9 +7,9 @@
   width: 100%;
   padding: 10px 12px 11px 22px;
   text-align: left;
-  border: 1px solid rgba(108, 228, 255, 0.15);
-  background: linear-gradient(90deg, rgba(38, 132, 196, 0.06), rgba(5, 14, 26, 0.3));
-  color: var(--text);
+  border: 1px solid rgba(var(--rgb-cyan-bright), var(--alpha-line-hairline));
+  background: linear-gradient(90deg, rgba(38, 132, 196, 0.06), rgba(var(--rgb-surface-row), 0.3));
+  color: var(--color-text);
   cursor: pointer;
   transition:
     border-color 0.28s ease,
@@ -19,16 +19,16 @@
 }
 
 .row:hover {
-  border-color: rgba(108, 228, 255, 0.44);
-  background: linear-gradient(90deg, rgba(51, 200, 255, 0.13), rgba(6, 20, 36, 0.4));
+  border-color: rgba(var(--rgb-cyan-bright), 0.44);
+  background: linear-gradient(90deg, rgba(var(--rgb-cyan), 0.13), rgba(6, 20, 36, 0.4));
   box-shadow:
-    0 0 20px rgba(51, 200, 255, 0.1),
-    inset 0 0 18px rgba(51, 200, 255, 0.05);
+    0 0 20px rgba(var(--rgb-cyan), 0.1),
+    inset 0 0 18px rgba(var(--rgb-cyan), 0.05);
   transform: translateY(-1px);
 }
 
 .row:focus-visible {
-  outline: 2px solid var(--cyan-core);
+  outline: 2px solid var(--color-cyan-core);
   outline-offset: -2px;
 }
 
@@ -39,11 +39,11 @@
 }
 
 .rowLabel {
-  font-size: 15px;
+  font-size: var(--text-lg);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.035em;
-  color: var(--text);
+  color: var(--color-text);
   transition:
     color 0.25s ease,
     text-shadow 0.25s ease;
@@ -55,8 +55,8 @@
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.04em;
-  color: var(--cyan-core);
-  text-shadow: 0 0 10px rgba(51, 200, 255, 0.38);
+  color: var(--color-cyan-core);
+  text-shadow: 0 0 10px rgba(var(--rgb-cyan), 0.38);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   transition:
@@ -69,12 +69,12 @@
   place-items: center;
   width: 18px;
   height: 18px;
-  border: 1.5px solid rgba(206, 242, 255, 0.8);
-  background: rgba(2, 8, 16, 0.55);
-  color: #03131f;
+  border: 1.5px solid rgba(var(--rgb-cyan-line), 0.8);
+  background: rgba(var(--rgb-surface-panel), 0.55);
+  color: var(--color-ink);
   box-shadow:
-    inset 0 0 6px rgba(51, 200, 255, 0.18),
-    0 0 8px rgba(51, 200, 255, 0.12);
+    inset 0 0 6px rgba(var(--rgb-cyan), 0.18),
+    0 0 8px rgba(var(--rgb-cyan), 0.12);
   transition:
     background 0.3s ease,
     border-color 0.3s ease,
@@ -98,7 +98,7 @@
   bottom: 4px;
   height: 1px;
   overflow: hidden;
-  background: rgba(108, 228, 255, 0.14);
+  background: rgba(var(--rgb-cyan-bright), var(--alpha-line-faint));
   pointer-events: none;
 }
 
@@ -106,40 +106,40 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, rgba(51, 200, 255, 0.6), var(--cyan-core));
-  box-shadow: 0 0 8px rgba(51, 200, 255, 0.82);
+  background: linear-gradient(90deg, rgba(var(--rgb-cyan), 0.6), var(--color-cyan-core));
+  box-shadow: 0 0 8px rgba(var(--rgb-cyan), 0.82);
   transform-origin: left center;
 }
 
 .rowDone {
-  border-color: rgba(108, 228, 255, 0.46);
+  border-color: rgba(var(--rgb-cyan-bright), 0.46);
   background: linear-gradient(
     90deg,
-    rgba(51, 200, 255, 0.18),
+    rgba(var(--rgb-cyan), 0.18),
     rgba(14, 56, 92, 0.36) 52%,
-    rgba(5, 16, 30, 0.36)
+    rgba(var(--rgb-surface-deep), 0.36)
   );
   box-shadow:
-    0 0 22px rgba(51, 200, 255, 0.12),
-    inset 0 0 22px rgba(51, 200, 255, 0.07);
+    0 0 22px rgba(var(--rgb-cyan), 0.12),
+    inset 0 0 22px rgba(var(--rgb-cyan), 0.07);
 }
 
 .rowDone .rowLabel {
-  color: #f4fdff;
-  text-shadow: 0 0 10px rgba(108, 228, 255, 0.52);
+  color: var(--color-text-strong);
+  text-shadow: 0 0 10px rgba(var(--rgb-cyan-bright), 0.52);
 }
 
 .rowDone .counter {
-  color: var(--cyan-bright);
-  text-shadow: 0 0 12px rgba(51, 200, 255, 0.64);
+  color: var(--color-cyan-bright);
+  text-shadow: 0 0 12px rgba(var(--rgb-cyan), 0.64);
 }
 
 .rowDone .checkbox {
-  border-color: var(--cyan-core);
-  background: linear-gradient(135deg, #9cecff, #33c8ff 62%, #1895d8);
+  border-color: var(--color-cyan-core);
+  background: linear-gradient(135deg, var(--color-cyan-check), var(--color-cyan) 62%, var(--color-cyan-check-deep));
   box-shadow:
-    0 0 12px rgba(51, 200, 255, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    0 0 12px rgba(var(--rgb-cyan), 0.72),
+    inset 0 1px 0 rgba(var(--rgb-white), 0.45);
 }
 
 .rowDone .checkIcon {
