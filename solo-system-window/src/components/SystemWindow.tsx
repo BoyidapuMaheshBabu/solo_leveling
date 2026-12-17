@@ -1,6 +1,8 @@
 import { useId } from 'react';
 import { motion, useReducedMotion, useTransform, type MotionValue } from 'framer-motion';
-import type { QuestId, QuestProgress } from '../data/quests';
+import type { QuestId, QuestMeta, QuestObjective } from '../data/quests';
+import type { SkillEntry } from '../data/skills';
+import type { StatusStats } from '../data/status';
 import { TopEmitterRail } from './chassis/TopEmitterRail';
 import { SideBracketRails } from './chassis/SideBracketRails';
 import { BottomAnchorBezel } from './chassis/BottomAnchorBezel';
@@ -9,15 +11,29 @@ import { QuestInfoPanel } from './panels/QuestInfoPanel';
 import { SkillsPanel } from './panels/SkillsPanel';
 import styles from './SystemWindow.module.css';
 
+/**
+ * Typed data + interaction contract for the window. All copy, stats and
+ * objective state flow in from App/useQuestState; the rig owns only
+ * presentation, entrance replay and completion FX.
+ */
 export interface SystemWindowProps {
-  progress: QuestProgress;
+  level: number;
+  job: string;
+  title: string;
+  stats: StatusStats;
+  quest: QuestMeta;
+  objectives: readonly QuestObjective[];
+  skills: readonly SkillEntry[];
+  /** Derived once by useQuestState. */
+  remaining: number;
+  allDone: boolean;
   claimed: boolean;
   /** Increment to replay the entire chassis entrance. */
   summonKey: number;
   /** Increment to fire the completion shockwave + rail flare. */
   pulseKey: number;
-  onToggle: (id: QuestId) => void;
-  onConfirm: () => void;
+  onToggleObjective: (id: QuestId) => void;
+  onConfirmQuest: () => void;
   /** Normalized pointer coordinates (-1..1) supplied by SystemStage. */
   sx: MotionValue<number>;
   sy: MotionValue<number>;
@@ -36,12 +52,20 @@ export interface SystemWindowProps {
  * pointer motion only nudges x/y and the rig's tilt, all Framer springs.
  */
 export function SystemWindow({
-  progress,
+  level,
+  job,
+  title,
+  stats,
+  quest,
+  objectives,
+  skills,
+  remaining,
+  allDone,
   claimed,
   summonKey,
   pulseKey,
-  onToggle,
-  onConfirm,
+  onToggleObjective,
+  onConfirmQuest,
   sx,
   sy,
 }: SystemWindowProps) {
@@ -170,7 +194,7 @@ export function SystemWindow({
                       className={styles.parallax}
                       style={{ x: skillsX, y: skillsY }}
                     >
-                      <SkillsPanel />
+                      <SkillsPanel skills={skills} />
                     </motion.div>
                   </div>
                 </div>
@@ -182,10 +206,13 @@ export function SystemWindow({
                       style={{ x: questX, y: questY }}
                     >
                       <QuestInfoPanel
-                        progress={progress}
+                        quest={quest}
+                        objectives={objectives}
+                        remaining={remaining}
+                        allDone={allDone}
                         claimed={claimed}
-                        onToggle={onToggle}
-                        onConfirm={onConfirm}
+                        onToggleObjective={onToggleObjective}
+                        onConfirm={onConfirmQuest}
                       />
                     </motion.div>
                   </div>
@@ -197,7 +224,7 @@ export function SystemWindow({
                       className={styles.parallax}
                       style={{ x: statusX, y: statusY }}
                     >
-                      <StatusPanel />
+                      <StatusPanel level={level} job={job} title={title} stats={stats} />
                     </motion.div>
                   </div>
                 </div>

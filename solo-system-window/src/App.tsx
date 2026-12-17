@@ -1,83 +1,15 @@
-import { useState } from 'react';
-import { EMPTY_QUEST_PROGRESS, QUESTS, type QuestId, type QuestProgress } from './data/quests';
+import { ControlBar } from './components/ControlBar';
 import { SystemStage } from './components/SystemStage';
 import { SystemWindow } from './components/SystemWindow';
-import { ResetIcon, SealCheckIcon, SparkIcon } from './components/ui/Icons';
+import { DAILY_QUEST } from './data/quests';
+import { PASSIVE_SKILLS } from './data/skills';
+import { DEFAULT_CHARACTER } from './data/status';
+import { useQuestState } from './hooks/useQuestState';
 import styles from './App.module.css';
 
-const ALL_DONE: QuestProgress = {
-  pushups: true,
-  situps: true,
-  squats: true,
-  running: true,
-};
-
 export default function App() {
-  const [progress, setProgress] = useState<QuestProgress>({ ...EMPTY_QUEST_PROGRESS });
-  const [claimed, setClaimed] = useState(false);
-  const [summonKey, setSummonKey] = useState(0);
-  const [pulseKey, setPulseKey] = useState(0);
-  const [announcement, setAnnouncement] = useState('');
-
-  const doneCount = QUESTS.reduce((count, quest) => count + (progress[quest.id] ? 1 : 0), 0);
-  const allDone = doneCount === QUESTS.length;
-  const pristine = doneCount === 0 && !claimed;
-
-  const handleToggle = (id: QuestId) => {
-    if (claimed) return;
-
-    const next: QuestProgress = { ...progress, [id]: !progress[id] };
-    const nextDone = QUESTS.reduce((count, quest) => count + (next[quest.id] ? 1 : 0), 0);
-    const remaining = QUESTS.length - nextDone;
-    const remainingLabel = `${remaining} ${remaining === 1 ? 'objective' : 'objectives'} remaining`;
-    const quest = QUESTS.find((entry) => entry.id === id);
-
-    setProgress(next);
-
-    if (quest) {
-      setAnnouncement(
-        next[id]
-          ? nextDone === QUESTS.length
-            ? 'All objectives cleared. Confirm to claim your reward.'
-            : `${quest.label} complete. ${remainingLabel}.`
-          : `${quest.label} reopened. ${remainingLabel}.`,
-      );
-    }
-  };
-
-  const handleConfirm = () => {
-    if (claimed) return;
-    if (!allDone) {
-      setAnnouncement('Quest not ready. Complete all four objectives first.');
-      return;
-    }
-    setClaimed(true);
-    setPulseKey((key) => key + 1);
-    setAnnouncement('Daily quest complete. Reward claimed.');
-  };
-
-  const handleSummon = () => {
-    setSummonKey((key) => key + 1);
-    setAnnouncement('System window summoned.');
-  };
-
-  const handleCompleteDemo = () => {
-    const wasClaimed = claimed;
-    if (!allDone) setProgress({ ...ALL_DONE });
-    if (!claimed) setClaimed(true);
-    setPulseKey((key) => key + 1);
-    setAnnouncement(
-      wasClaimed
-        ? 'Completion pulse replayed.'
-        : 'Daily quest completed. Completion pulse triggered.',
-    );
-  };
-
-  const handleReset = () => {
-    setProgress({ ...EMPTY_QUEST_PROGRESS });
-    setClaimed(false);
-    setAnnouncement('Daily quest reset. All objectives reopened.');
-  };
+  const quest = useQuestState();
+  const { level, job, title, stats } = DEFAULT_CHARACTER;
 
   return (
     <div className={styles.appShell}>
@@ -115,12 +47,20 @@ export default function App() {
         <SystemStage>
           {({ sx, sy }) => (
             <SystemWindow
-              progress={progress}
-              claimed={claimed}
-              summonKey={summonKey}
-              pulseKey={pulseKey}
-              onToggle={handleToggle}
-              onConfirm={handleConfirm}
+              level={level}
+              job={job}
+              title={title}
+              stats={stats}
+              quest={DAILY_QUEST}
+              objectives={quest.objectives}
+              skills={PASSIVE_SKILLS}
+              remaining={quest.remaining}
+              allDone={quest.allDone}
+              claimed={quest.claimed}
+              summonKey={quest.summonKey}
+              pulseKey={quest.pulseKey}
+              onToggleObjective={quest.toggleObjective}
+              onConfirmQuest={quest.confirmQuest}
               sx={sx}
               sy={sy}
             />
@@ -128,46 +68,15 @@ export default function App() {
         </SystemStage>
       </main>
 
-      <footer className={styles.dockWrap}>
-        <div className={styles.dockFrame}>
-          <div className={styles.dock} role="group" aria-label="System demo controls">
-            <span className={styles.dockLabel} aria-hidden="true">
-              DEMO
-            </span>
-            <button
-              type="button"
-              className={styles.control}
-              onClick={handleSummon}
-              title="Replay the system summon entrance"
-            >
-              <SparkIcon aria-hidden="true" />
-              Summon
-            </button>
-            <button
-              type="button"
-              className={`${styles.control} ${styles.primary}`}
-              onClick={handleCompleteDemo}
-              title="Complete every objective and fire the completion pulse"
-            >
-              <SealCheckIcon aria-hidden="true" />
-              Complete Quest
-            </button>
-            <button
-              type="button"
-              className={styles.control}
-              onClick={handleReset}
-              disabled={pristine}
-              title="Reset quest progress and claimed state"
-            >
-              <ResetIcon aria-hidden="true" />
-              Reset
-            </button>
-          </div>
-        </div>
-      </footer>
+      <ControlBar
+        pristine={quest.pristine}
+        onSummon={quest.summon}
+        onCompleteQuest={quest.completeQuest}
+        onReset={quest.resetQuest}
+      />
 
       <p className="sr-only" role="status" aria-live="polite">
-        {announcement}
+        {quest.announcement}
       </p>
     </div>
   );

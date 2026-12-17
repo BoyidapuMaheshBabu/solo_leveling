@@ -1,0 +1,196 @@
+.confirmZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.confirm {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(108, 228, 255, 0.58);
+  background: linear-gradient(180deg, rgba(14, 42, 68, 0.9), rgba(4, 15, 28, 0.86));
+  color: rgba(140, 222, 255, 0.72);
+  box-shadow:
+    inset 0 0 18px rgba(51, 200, 255, 0.12),
+    0 0 16px rgba(51, 200, 255, 0.16);
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease,
+    color 0.28s ease;
+}
+
+.confirm::before,
+.confirm::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.confirm::before {
+  top: -1.5px;
+  left: -1.5px;
+  border-top: 2px solid var(--cyan-core);
+  border-left: 2px solid var(--cyan-core);
+}
+
+.confirm::after {
+  right: -1.5px;
+  bottom: -1.5px;
+  border-right: 2px solid var(--cyan-core);
+  border-bottom: 2px solid var(--cyan-core);
+}
+
+.confirm svg {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 6px rgba(51, 200, 255, 0.6));
+}
+
+.confirm:hover {
+  border-color: var(--cyan-core);
+  box-shadow:
+    inset 0 0 22px rgba(51, 200, 255, 0.2),
+    0 0 24px rgba(51, 200, 255, 0.32);
+  transform: translateY(-2px);
+}
+
+.confirm:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.confirm:focus-visible {
+  outline: 2px solid var(--cyan-core);
+  outline-offset: 3px;
+}
+
+.confirmReady {
+  color: #03131f;
+  border-color: var(--cyan-core);
+  background: linear-gradient(135deg, #a6efff 0%, #33c8ff 55%, #1b9de2 100%);
+  box-shadow:
+    0 0 18px rgba(51, 200, 255, 0.72),
+    0 0 42px rgba(28, 125, 255, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  animation: readyPulse 1.9s ease-in-out infinite;
+}
+
+.confirmReady svg {
+  filter: none;
+}
+
+.confirmReady::before,
+.confirmReady::after {
+  border-color: #f4fdff;
+}
+
+.confirmClaimed {
+  color: var(--cyan-core);
+  border-color: rgba(108, 228, 255, 0.42);
+  background: linear-gradient(180deg, rgba(12, 37, 58, 0.7), rgba(4, 14, 26, 0.7));
+  box-shadow:
+    inset 0 0 16px rgba(51, 200, 255, 0.15),
+    0 0 18px rgba(51, 200, 255, 0.16);
+  cursor: default;
+}
+
+.confirmClaimed:hover {
+  transform: none;
+  border-color: rgba(108, 228, 255, 0.42);
+  box-shadow:
+    inset 0 0 16px rgba(51, 200, 255, 0.15),
+    0 0 18px rgba(51, 200, 255, 0.16);
+}
+
+.confirmShake {
+  animation: confirmShake 0.4s var(--ease-out-quint);
+}
+
+@keyframes readyPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 14px rgba(51, 200, 255, 0.55),
+      0 0 30px rgba(28, 125, 255, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 24px rgba(108, 228, 255, 0.9),
+      0 0 56px rgba(28, 125, 255, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+}
+
+@keyframes confirmShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.hint {
+  min-height: 1.4em;
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.hintReady {
+  color: var(--cyan-bright);
+  text-shadow: 0 0 10px rgba(51, 200, 255, 0.5);
+}
+
+.hintClaimed {
+  color: var(--cyan-core);
+  text-shadow: 0 0 10px rgba(51, 200, 255, 0.45);
+}
+
+@container quest (max-width: 450px) {
+  .confirm {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hint {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (min-width: 1081px) and (max-height: 760px) {
+  .confirmZone {
+    padding-top: 6px;
+    gap: 5px;
+  }
+
+  .confirm {
+    width: 42px;
+    height: 42px;
+  }
+}

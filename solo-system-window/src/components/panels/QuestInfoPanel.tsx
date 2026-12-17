@@ -1,39 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { QUESTS, type QuestId, type QuestProgress } from '../../data/quests';
-import { AlertCircleIcon, CheckIcon } from '../ui/Icons';
+import { useReducedMotion } from 'framer-motion';
+import type { QuestId, QuestMeta, QuestObjective } from '../../data/quests';
+import { AlertCircleIcon } from '../ui/Icons';
 import { ItemList, ItemRow } from '../ui/ItemList';
 import { PanelHeader } from '../ui/PanelHeader';
 import { PanelShell } from '../ui/PanelShell';
+import { ConfirmButton } from './ConfirmButton';
+import { QuestRow } from './QuestRow';
 import styles from './QuestInfoPanel.module.css';
 
 export interface QuestInfoPanelProps {
-  progress: QuestProgress;
+  quest: QuestMeta;
+  objectives: readonly QuestObjective[];
+  remaining: number;
+  allDone: boolean;
   claimed: boolean;
-  onToggle: (id: QuestId) => void;
+  onToggleObjective: (id: QuestId) => void;
+  /** Announces not-ready or claims the reward when every objective is done. */
   onConfirm: () => void;
 }
 
 /**
- * Layer 4 — the center floating Quest Info window. The whole row is the
- * checkbox (role="checkbox", keyboard operable), each row carries its own
- * counter, check state and underline progress fill; the centered confirm
- * box shakes when objectives remain and pulses when the quest is ready.
+ * Layer 4 — the center floating Quest Info window. Objectives arrive fully
+ * derived from `useQuestState`; each row owns its checkbox and underline
+ * fill, while the confirm cluster shakes when objectives remain and pulses
+ * when the quest is ready.
  */
 export function QuestInfoPanel({
-  progress,
+  quest,
+  objectives,
+  remaining,
+  allDone,
   claimed,
-  onToggle,
+  onToggleObjective,
   onConfirm,
 }: QuestInfoPanelProps) {
   const reduceMotion = useReducedMotion();
   const [shaking, setShaking] = useState(false);
   const shakeTimer = useRef<number | null>(null);
   const shakeFrame = useRef<number | null>(null);
-
-  const doneCount = QUESTS.reduce((count, quest) => count + (progress[quest.id] ? 1 : 0), 0);
-  const allDone = doneCount === QUESTS.length;
-  const remaining = QUESTS.length - doneCount;
 
   useEffect(
     () => () => {
@@ -45,7 +50,7 @@ export function QuestInfoPanel({
 
   const handleConfirm = () => {
     if (!allDone) {
-      // App announces that objectives remain (also covers reduced-motion users).
+      // The hook announces that objectives remain (also covers reduced-motion users).
       onConfirm();
       if (!reduceMotion) {
         if (shakeTimer.current !== null) window.clearTimeout(shakeTimer.current);
@@ -63,14 +68,6 @@ export function QuestInfoPanel({
     if (!claimed) onConfirm();
   };
 
-  const hint = claimed
-    ? 'Daily quest cleared'
-    : allDone
-      ? 'All objectives cleared — confirm to claim'
-      : `${remaining} ${remaining === 1 ? 'objective' : 'objectives'} remaining`;
-
-  const confirmDisabled = !allDone || claimed;
-
   return (
     <PanelShell
       variant="quest"
@@ -82,14 +79,14 @@ export function QuestInfoPanel({
       <PanelHeader
         variant="quest"
         titleId="quest-title"
-        title="QUEST INFO"
+        title={quest.title}
         icon={<AlertCircleIcon />}
       />
 
-      <p className={styles.subtitle}>[Daily Quest: Strength Training has arrived.]</p>
+      <p className={styles.subtitle}>{quest.subtitle}</p>
 
       <div className={styles.goal}>
-        <h3 className={styles.goalTitle}>GOAL</h3>
+        <h3 className={styles.goalTitle}>{quest.goal}</h3>
         <svg
           className={styles.goalRule}
           viewBox="0 0 140 8"
@@ -103,42 +100,11 @@ export function QuestInfoPanel({
       </div>
 
       <ItemList label="Daily quest objectives" className={styles.list}>
-        {QUESTS.map((quest) => {
-          const done = progress[quest.id];
-          return (
-            <ItemRow key={quest.id}>
-              <button
-                type="button"
-                role="checkbox"
-                aria-checked={done}
-                aria-disabled={claimed || undefined}
-                className={[styles.row, done ? styles.rowDone : '', claimed ? styles.rowLocked : '']
-                  .filter(Boolean)
-                  .join(' ')}
-                onClick={() => {
-                  if (!claimed) onToggle(quest.id);
-                }}
-              >
-                <span className={styles.rowLabel}>{quest.label}</span>
-                <span className={styles.counter}>{done ? quest.doneLabel : quest.openLabel}</span>
-                <span className={styles.checkbox} aria-hidden="true">
-                  <CheckIcon className={styles.checkIcon} />
-                </span>
-                <span className={styles.rowTrack} aria-hidden="true">
-                  <motion.span
-                    className={styles.rowFill}
-                    initial={false}
-                    animate={{ scaleX: done ? 1 : 0 }}
-                    transition={{
-                      duration: reduceMotion ? 0 : 0.55,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                  />
-                </span>
-              </button>
-            </ItemRow>
-          );
-        })}
+        {objectives.map((objective) => (
+          <ItemRow key={objective.id}>
+            <QuestRow objective={objective} locked={claimed} onToggle={onToggleObjective} />
+          </ItemRow>
+        ))}
       </ItemList>
 
       <p
@@ -148,43 +114,13 @@ export function QuestInfoPanel({
         quest will result in an appropriate <span className={styles.penalty}>penalty.</span>
       </p>
 
-      <div className={styles.confirmZone}>
-        <button
-          type="button"
-          className={[
-            styles.confirm,
-            allDone && !claimed ? styles.confirmReady : '',
-            claimed ? styles.confirmClaimed : '',
-            shaking ? styles.confirmShake : '',
-          ]
-            .filter(Boolean)
-            .join(' ')}
-          aria-label={
-            claimed
-              ? 'Daily quest already cleared'
-              : allDone
-                ? 'Confirm daily quest completion'
-                : 'Confirm daily quest completion — objectives remaining'
-          }
-          aria-disabled={confirmDisabled}
-          aria-describedby="quest-hint"
-          onClick={handleConfirm}
-        >
-          <CheckIcon />
-        </button>
-        <p
-          id="quest-hint"
-          className={[
-            styles.hint,
-            allDone && !claimed ? styles.hintReady : '',
-            claimed ? styles.hintClaimed : '',
-          ]
-            .filter(Boolean)
-            .join(' ')}
-        >
-          {hint}
-        </p>
-      </div>
+      <ConfirmButton
+        allDone={allDone}
+        claimed={claimed}
+        remaining={remaining}
+        shaking={shaking}
+        onConfirm={handleConfirm}
+      />
     </PanelShell>
   );
 }

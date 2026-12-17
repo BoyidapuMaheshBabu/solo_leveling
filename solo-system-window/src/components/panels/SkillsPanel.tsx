@@ -1,4 +1,4 @@
-import type { ComponentType, SVGProps } from 'react';
+import type { SkillEntry, SkillIconKey } from '../../data/skills';
 import { ItemList, ItemRow } from '../ui/ItemList';
 import { PanelHeader } from '../ui/PanelHeader';
 import { PanelShell } from '../ui/PanelShell';
@@ -12,54 +12,17 @@ import {
 } from '../ui/Icons';
 import styles from './SkillsPanel.module.css';
 
-type SkillIcon = ComponentType<Omit<SVGProps<SVGSVGElement>, 'children'>>;
-
-interface SkillEntry {
-  name: string;
-  kind: string;
-  level: string;
-  pips: number;
-  Icon: SkillIcon;
-}
-
-const PASSIVE_SKILLS: readonly SkillEntry[] = [
-  {
-    name: 'Will to Recover',
-    kind: 'Passive · Vitality',
-    level: 'Lv. 1',
-    pips: 1,
-    Icon: SkillRecoverIcon,
-  },
-  {
-    name: 'Persistence',
-    kind: 'Passive · Endurance',
-    level: 'Lv. 2',
-    pips: 2,
-    Icon: SkillPersistenceIcon,
-  },
-  {
-    name: 'Dagger Mastery',
-    kind: 'Passive · Agility',
-    level: 'Lv. 1',
-    pips: 1,
-    Icon: SkillDaggerIcon,
-  },
-  {
-    name: 'Battle Instinct',
-    kind: 'Passive · Perception',
-    level: 'Lv. 1',
-    pips: 1,
-    Icon: SkillInstinctIcon,
-  },
-];
-
-const LOCKED_SKILL: SkillEntry = {
-  name: 'Stealth',
-  kind: 'Passive · Shadow',
-  level: 'Locked',
-  pips: 0,
-  Icon: SkillWindIcon,
+const SKILL_ICONS: Record<SkillIconKey, typeof SkillRecoverIcon> = {
+  recover: SkillRecoverIcon,
+  persistence: SkillPersistenceIcon,
+  dagger: SkillDaggerIcon,
+  instinct: SkillInstinctIcon,
+  wind: SkillWindIcon,
 };
+
+export interface SkillsPanelProps {
+  skills: readonly SkillEntry[];
+}
 
 function PipMeter({ count }: { count: number }) {
   return (
@@ -72,11 +35,14 @@ function PipMeter({ count }: { count: number }) {
 }
 
 /**
- * Layer 4 — the left floating Skills window. A narrower glass slab with the
- * same trapezoid header language, a passive-skill count row, five dark inset
- * rows (four unlocked with level pips, one locked) and a soul-link footer.
+ * Layer 4 — the left floating Skills window. Rows arrive from data; unlocked
+ * skills show level pips, while locked rows swap the pips for a lock glyph and
+ * take the dimmed locked treatment.
  */
-export function SkillsPanel() {
+export function SkillsPanel({ skills }: SkillsPanelProps) {
+  const unlocked = skills.filter((skill) => !skill.locked).length;
+  const countLabel = `${String(unlocked).padStart(2, '0')} / ${String(skills.length).padStart(2, '0')}`;
+
   return (
     <PanelShell
       variant="skills"
@@ -89,39 +55,35 @@ export function SkillsPanel() {
 
       <div className={styles.sectionRow}>
         <span className={styles.sectionLabel}>PASSIVE SKILLS</span>
-        <span className={styles.sectionCount}>04 / 05</span>
+        <span className={styles.sectionCount}>{countLabel}</span>
       </div>
 
       <ItemList label="Passive skills" className={styles.list}>
-        {PASSIVE_SKILLS.map(({ name, kind, level, pips, Icon }) => (
-          <ItemRow key={name} className={styles.row}>
-            <span className={styles.rowIcon} aria-hidden="true">
-              <Icon />
-            </span>
-            <span className={styles.rowText}>
-              <span className={styles.rowName}>{name}</span>
-              <span className={styles.rowKind}>{kind}</span>
-            </span>
-            <span className={styles.level}>
-              <PipMeter count={pips} />
-              <span className={styles.levelText}>{level}</span>
-            </span>
-          </ItemRow>
-        ))}
-
-        <ItemRow className={`${styles.row} ${styles.rowLocked}`}>
-          <span className={styles.rowIcon} aria-hidden="true">
-            <LOCKED_SKILL.Icon />
-          </span>
-          <span className={styles.rowText}>
-            <span className={styles.rowName}>{LOCKED_SKILL.name}</span>
-            <span className={styles.rowKind}>{LOCKED_SKILL.kind}</span>
-          </span>
-          <span className={styles.level}>
-            <LockIcon className={styles.lockIcon} aria-hidden="true" />
-            <span className={styles.levelText}>{LOCKED_SKILL.level}</span>
-          </span>
-        </ItemRow>
+        {skills.map((skill) => {
+          const Icon = SKILL_ICONS[skill.icon];
+          return (
+            <ItemRow
+              key={skill.id}
+              className={[styles.row, skill.locked ? styles.rowLocked : ''].filter(Boolean).join(' ')}
+            >
+              <span className={styles.rowIcon} aria-hidden="true">
+                <Icon />
+              </span>
+              <span className={styles.rowText}>
+                <span className={styles.rowName}>{skill.name}</span>
+                <span className={styles.rowKind}>{skill.kind}</span>
+              </span>
+              <span className={styles.level}>
+                {skill.locked ? (
+                  <LockIcon className={styles.lockIcon} aria-hidden="true" />
+                ) : (
+                  <PipMeter count={skill.pips} />
+                )}
+                <span className={styles.levelText}>{skill.level}</span>
+              </span>
+            </ItemRow>
+          );
+        })}
       </ItemList>
 
       <div className={styles.footer} aria-hidden="true">

@@ -44,3 +44,21 @@ export const EMPTY_QUEST_PROGRESS: QuestProgress = {
   squats: false,
   running: false,
 };
+
+/** Quest definition joined with its current completion state. */
+export interface QuestObjective extends QuestDefinition {
+  done: boolean;
+}
+
+/** Static copy for the quest window header and goal block. */
+export interface QuestMeta {
+  title: string;
+  subtitle: string;
+  goal: string;
+}
+
+export const DAILY_QUEST: QuestMeta = {
+  title: 'QUEST INFO',
+  subtitle: '[Daily Quest: Strength Training has arrived.]',
+  goal: 'GOAL',
+};
