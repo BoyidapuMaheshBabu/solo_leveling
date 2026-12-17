@@ -6,47 +6,22 @@
 :root {
   /* --- Void & surfaces -------------------------------------------------- */
   --void: #03060c;
-  --void-deep: #010308;
-  --void-blue: #061120;
-  --navy-950: #040b16;
-  --navy-900: #07111f;
-  --navy-800: #0a1a2d;
-  --navy-700: #102941;
   --glass: rgba(8, 20, 34, 0.82);
-  --glass-deep: rgba(4, 12, 23, 0.9);
 
   /* --- Hologram palette ------------------------------------------------ */
   --cyan: #33c8ff;
   --cyan-bright: #6ce4ff;
   --cyan-core: #d8f7ff;
-  --cyan-deep: #0c6ca4;
-  --blue: #1c7dff;
-  --blue-deep: #0b3f92;
   --danger: #ff4d5a;
-  --danger-deep: #7a1420;
 
   /* --- Text ------------------------------------------------------------ */
   --text: #e9f8ff;
   --text-soft: #bad8e8;
   --text-dim: #7ea3ba;
-  --text-ink: #03121f;
-
-  /* --- Lines & fills --------------------------------------------------- */
-  --line: rgba(140, 220, 250, 0.24);
-  --line-strong: rgba(198, 240, 255, 0.62);
-  --line-bright: rgba(216, 247, 255, 0.9);
-  --panel-inset: rgba(5, 15, 27, 0.72);
-  --panel-raise: rgba(8, 22, 38, 0.68);
 
   /* --- Type ------------------------------------------------------------ */
   --font-ui: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Rajdhani', 'Chakra Petch', 'Segoe UI', sans-serif;
-
-  /* --- Glow ------------------------------------------------------------ */
-  --glow-text: 0 0 10px rgba(51, 200, 255, 0.62), 0 0 26px rgba(28, 125, 255, 0.34);
-  --glow-text-soft: 0 0 12px rgba(51, 200, 255, 0.34);
-  --glow-cyan: 0 0 12px rgba(51, 200, 255, 0.58), 0 0 34px rgba(28, 125, 255, 0.34);
-  --glow-panel: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 22px rgba(30, 146, 224, 0.16));
 
   /* --- 2.5D rig geometry ---------------------------------------------- */
   --stage-perspective: 1200px;
@@ -164,16 +139,6 @@
     transparent 1px,
     transparent var(--scanline-size)
   );
-}
-
-/* Shared typographic helpers */
-.holo-glow {
-  text-shadow: var(--glow-text);
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum' 1;
 }
 
 @media (max-width: 1080px) {

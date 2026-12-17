@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './TopEmitterRail.module.css';
 
@@ -13,6 +14,8 @@ interface TopEmitterRailProps {
  */
 export function TopEmitterRail({ pulseKey = 0 }: TopEmitterRailProps) {
   const reduceMotion = useReducedMotion();
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const edgeId = `emitter-edge-${uid}`;
 
   return (
     <div className={styles.emitter} aria-hidden="true">
@@ -42,7 +45,7 @@ export function TopEmitterRail({ pulseKey = 0 }: TopEmitterRailProps) {
         focusable="false"
       >
         <defs>
-          <linearGradient id="emitterEdge" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id={edgeId} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#6ce4ff" stopOpacity="0.3" />
             <stop offset="0.18" stopColor="#d8f7ff" stopOpacity="0.9" />
             <stop offset="0.5" stopColor="#6ce4ff" stopOpacity="0.65" />
@@ -50,8 +53,8 @@ export function TopEmitterRail({ pulseKey = 0 }: TopEmitterRailProps) {
             <stop offset="1" stopColor="#6ce4ff" stopOpacity="0.3" />
           </linearGradient>
         </defs>
-        <path d="M23 1H1377" stroke="url(#emitterEdge)" strokeWidth="1.2" />
-        <path d="M23 53H1377" stroke="url(#emitterEdge)" strokeWidth="1.4" />
+        <path d="M23 1H1377" stroke={`url(#${edgeId})`} strokeWidth="1.2" />
+        <path d="M23 53H1377" stroke={`url(#${edgeId})`} strokeWidth="1.4" />
         <path d="M23 1 2 27 23 53" stroke="#8ceaff" strokeWidth="2.2" />
         <path d="M1377 1 1398 27 1377 53" stroke="#8ceaff" strokeWidth="2.2" />
         <path

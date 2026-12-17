@@ -28,6 +28,7 @@ export function QuestInfoPanel({
   const reduceMotion = useReducedMotion();
   const [shaking, setShaking] = useState(false);
   const shakeTimer = useRef<number | null>(null);
+  const shakeFrame = useRef<number | null>(null);
 
   const doneCount = QUESTS.reduce((count, quest) => count + (progress[quest.id] ? 1 : 0), 0);
   const allDone = doneCount === QUESTS.length;
@@ -36,6 +37,7 @@ export function QuestInfoPanel({
   useEffect(
     () => () => {
       if (shakeTimer.current !== null) window.clearTimeout(shakeTimer.current);
+      if (shakeFrame.current !== null) window.cancelAnimationFrame(shakeFrame.current);
     },
     [],
   );
@@ -46,8 +48,12 @@ export function QuestInfoPanel({
       onConfirm();
       if (!reduceMotion) {
         if (shakeTimer.current !== null) window.clearTimeout(shakeTimer.current);
+        if (shakeFrame.current !== null) window.cancelAnimationFrame(shakeFrame.current);
         setShaking(false);
-        window.requestAnimationFrame(() => setShaking(true));
+        shakeFrame.current = window.requestAnimationFrame(() => {
+          shakeFrame.current = null;
+          setShaking(true);
+        });
         shakeTimer.current = window.setTimeout(() => setShaking(false), 460);
       }
       return;

@@ -11,7 +11,6 @@ interface StatBarProps {
   tone?: StatBarTone;
   /** Fill animation delay in seconds. */
   delay?: number;
-  className?: string;
 }
 
 /**
@@ -24,14 +23,13 @@ export function StatBar({
   label,
   tone = 'cyan',
   delay = 0.55,
-  className,
 }: StatBarProps) {
   const reduceMotion = useReducedMotion();
   const ratio = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
 
   return (
     <div
-      className={[styles.bar, styles[tone], className].filter(Boolean).join(' ')}
+      className={[styles.bar, styles[tone]].join(' ')}
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}

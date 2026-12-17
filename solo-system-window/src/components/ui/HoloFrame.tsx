@@ -5,7 +5,6 @@ export type HoloFrameVariant = 'status' | 'quest' | 'skills';
 
 interface HoloFrameProps {
   variant: HoloFrameVariant;
-  className?: string;
 }
 
 interface FrameGeometry {
@@ -55,7 +54,7 @@ const GEOMETRY: Record<HoloFrameVariant, FrameGeometry> = {
  * Tapered, notched glass outline with inner hairline, corner brackets and
  * registration ticks. Non-scaling strokes keep it crisp at any panel size.
  */
-export function HoloFrame({ variant, className }: HoloFrameProps) {
+export function HoloFrame({ variant }: HoloFrameProps) {
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9]/g, '');
   const gradientId = `holo-edge-${uid}`;
@@ -63,7 +62,7 @@ export function HoloFrame({ variant, className }: HoloFrameProps) {
 
   return (
     <svg
-      className={[styles.frame, styles[variant], className].filter(Boolean).join(' ')}
+      className={[styles.frame, styles[variant]].join(' ')}
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
       aria-hidden="true"

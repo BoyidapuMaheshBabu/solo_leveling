@@ -80,7 +80,7 @@ export default function App() {
   };
 
   return (
-    <div className={styles.app}>
+    <div className={styles.appShell}>
       <header className={styles.masthead}>
         <div className={styles.brand}>
           <span className={styles.sigil} aria-hidden="true">
@@ -111,7 +111,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className={styles.main} aria-label="Solo Leveling system window">
+      <main className={styles.mainScroll} aria-label="Solo Leveling system window">
         <SystemStage>
           {({ sx, sy }) => (
             <SystemWindow
@@ -128,7 +128,7 @@ export default function App() {
         </SystemStage>
       </main>
 
-      <div className={styles.dockWrap}>
+      <footer className={styles.dockWrap}>
         <div className={styles.dockFrame}>
           <div className={styles.dock} role="group" aria-label="System demo controls">
             <span className={styles.dockLabel} aria-hidden="true">
@@ -164,7 +164,7 @@ export default function App() {
             </button>
           </div>
         </div>
-      </div>
+      </footer>
 
       <p className="sr-only" role="status" aria-live="polite">
         {announcement}

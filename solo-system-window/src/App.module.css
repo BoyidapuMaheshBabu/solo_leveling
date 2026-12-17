@@ -2,26 +2,25 @@
    App shell — masthead, centered stage, floating demo dock, live region
    ========================================================================== */
 
-.app {
+.appShell {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 /* --- Masthead ------------------------------------------------------------ */
 .masthead {
-  position: absolute;
-  top: 15px;
-  right: 28px;
-  left: 28px;
+  position: relative;
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  padding: 12px 28px 0;
   pointer-events: none;
 }
 
@@ -111,24 +110,49 @@
 }
 
 /* --- Stage viewport ------------------------------------------------------ */
-.main {
+.mainScroll {
+  min-height: 0;
   display: flex;
-  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 16px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+/* Fluid glow spill below the chassis bezel contributes to scrollable overflow
+   even when the whole rig is already visible; keep tall desktop stages fixed. */
+@media (min-width: 1081px) and (min-height: 720px) {
+  .mainScroll {
+    overflow-y: hidden;
+  }
+}
+
+.mainScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- In-flow demo dock footer -------------------------------------------- */
+.dockWrap {
+  position: relative;
+  z-index: 10;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 40px 0 70px;
-}
-
-/* --- Floating demo dock -------------------------------------------------- */
-.dockWrap {
-  position: fixed;
-  bottom: 13px;
-  left: 50%;
-  z-index: 40;
-  width: max-content;
-  max-width: calc(100vw - 16px);
-  transform: translateX(-50%);
+  padding: 4px 16px calc(4px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    180deg,
+    rgba(3, 6, 12, 0) 0%,
+    rgba(3, 6, 12, 0.92) 38%,
+    #03060c 100%
+  );
+  border-top: 1px solid rgba(51, 200, 255, 0.18);
 }
 
 .dockFrame {
@@ -251,27 +275,22 @@
    ========================================================================== */
 
 @media (max-width: 1080px) {
-  .main {
-    padding: 58px 0 88px;
+  .mainScroll {
+    padding: 12px 16px 0;
   }
 
   .masthead {
-    top: 16px;
-    right: 20px;
-    left: 20px;
+    padding: 12px 20px 0;
   }
 }
 
 @media (max-width: 720px) {
-  .main {
-    align-items: flex-start;
-    padding: 48px 0 78px;
+  .mainScroll {
+    padding: 12px 0 20px;
   }
 
   .masthead {
-    top: 13px;
-    right: 14px;
-    left: 14px;
+    padding: 8px 14px 0;
   }
 
   .brandName {
@@ -285,8 +304,13 @@
   }
 
   .dockWrap {
-    bottom: 10px;
-    width: calc(100vw - 14px);
+    padding: 8px 7px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .dockWrap button,
+  .dockWrap [role='button'] {
+    min-height: 44px;
+    min-width: 44px;
   }
 
   .dockFrame {
@@ -306,7 +330,7 @@
   .control {
     flex: 1;
     justify-content: center;
-    height: 36px;
+    height: 44px;
     padding: 0 8px;
     gap: 5px;
     font-size: 10px;
