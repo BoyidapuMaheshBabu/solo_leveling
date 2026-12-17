@@ -20,10 +20,6 @@
   opacity: 0.74;
 }
 
-.left .svg {
-  transform: scaleX(-1);
-}
-
 .svg {
   display: block;
   width: 100%;

@@ -1,3 +1,4 @@
+import { RailSegment, type RailSide } from '../ui/RailSegment';
 import styles from './SideBracketRails.module.css';
 
 /**
@@ -11,26 +12,21 @@ export function SideBracketRails() {
     <div className={styles.rails} aria-hidden="true">
       <div className={`${styles.rail} ${styles.railLeft}`}>
         <span className={`${styles.wisp} ${styles.wispTop}`} />
-        <OuterRailSvg />
+        <OuterRailSvg side="left" />
         <span className={`${styles.wisp} ${styles.wispBottom}`} />
       </div>
       <div className={`${styles.rail} ${styles.railRight}`}>
         <span className={`${styles.wisp} ${styles.wispTop}`} />
-        <OuterRailSvg />
+        <OuterRailSvg side="right" />
         <span className={`${styles.wisp} ${styles.wispBottom}`} />
       </div>
     </div>
   );
 }
 
-function OuterRailSvg() {
+function OuterRailSvg({ side }: { side: RailSide }) {
   return (
-    <svg
-      className={styles.art}
-      viewBox="0 0 44 760"
-      preserveAspectRatio="none"
-      focusable="false"
-    >
+    <RailSegment side={side} viewBox="0 0 44 760" className={styles.art}>
       <path
         className={styles.shell}
         d="M36 0H44V56L39 63V116L44 123V170L37 178V272L44 280V342L36 350L44 358V454L38 462V556L44 564V642L37 650V708L42 715V760H31V716L24 708V654L31 646V566L23 558V464L30 456V360L22 350L30 342V282L22 274V180L29 172V126L22 119V66L30 58V28L34 24V14Z"
@@ -79,6 +75,6 @@ function OuterRailSvg() {
         <circle cx="37" cy="650" r="2.2" />
         <circle cx="42" cy="715" r="1.8" />
       </g>
-    </svg>
+    </RailSegment>
   );
 }

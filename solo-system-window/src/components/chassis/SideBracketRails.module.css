@@ -16,10 +16,6 @@
   left: clamp(4px, 0.9vw, 12px);
 }
 
-.railLeft .art {
-  transform: scaleX(-1);
-}
-
 .railRight {
   right: clamp(4px, 0.9vw, 12px);
 }

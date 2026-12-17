@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from 'react';
-import { HoloFrame } from '../ui/HoloFrame';
-import { NotchedRail } from '../ui/NotchedRail';
+import { ItemList, ItemRow } from '../ui/ItemList';
+import { PanelHeader } from '../ui/PanelHeader';
+import { PanelShell } from '../ui/PanelShell';
 import {
   LockIcon,
   SkillDaggerIcon,
@@ -77,88 +78,59 @@ function PipMeter({ count }: { count: number }) {
  */
 export function SkillsPanel() {
   return (
-    <section className={styles.shell} aria-labelledby="skills-title">
-      <div className={styles.glow} aria-hidden="true" />
-      <span className={styles.wisp} aria-hidden="true" />
+    <PanelShell
+      variant="skills"
+      labelledBy="skills-title"
+      bodyClassName={styles.body}
+      railLeftClassName={styles.railLeft}
+      railRightClassName={styles.railRight}
+    >
+      <PanelHeader variant="skills" titleId="skills-title" title="SKILLS" />
 
-      <div className={`${styles.body} holo-surface`}>
-        <header className={styles.header}>
-          <div className={styles.titleBox}>
-            <svg
-              className={styles.titleFrame}
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M0.8 1H99.2L95.8 99H4.2Z"
-                stroke="rgba(206, 242, 255, 0.68)"
-                strokeWidth="1.25"
-                vectorEffect="non-scaling-stroke"
-              />
-              <path
-                d="M4.2 6H95.8L93.2 93H6.8Z"
-                stroke="rgba(108, 228, 255, 0.32)"
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-            <h2 id="skills-title" className={styles.title}>
-              SKILLS
-            </h2>
-          </div>
-        </header>
-
-        <div className={styles.sectionRow}>
-          <span className={styles.sectionLabel}>PASSIVE SKILLS</span>
-          <span className={styles.sectionCount}>04 / 05</span>
-        </div>
-
-        <ul className={styles.list} aria-label="Passive skills">
-          {PASSIVE_SKILLS.map(({ name, kind, level, pips, Icon }) => (
-            <li key={name} className={styles.row}>
-              <span className={styles.rowIcon} aria-hidden="true">
-                <Icon />
-              </span>
-              <span className={styles.rowText}>
-                <span className={styles.rowName}>{name}</span>
-                <span className={styles.rowKind}>{kind}</span>
-              </span>
-              <span className={styles.level}>
-                <PipMeter count={pips} />
-                <span className={styles.levelText}>{level}</span>
-              </span>
-            </li>
-          ))}
-
-          <li className={`${styles.row} ${styles.rowLocked}`}>
-            <span className={styles.rowIcon} aria-hidden="true">
-              <LOCKED_SKILL.Icon />
-            </span>
-            <span className={styles.rowText}>
-              <span className={styles.rowName}>{LOCKED_SKILL.name}</span>
-              <span className={styles.rowKind}>{LOCKED_SKILL.kind}</span>
-            </span>
-            <span className={styles.level}>
-              <LockIcon className={styles.lockIcon} aria-hidden="true" />
-              <span className={styles.levelText}>{LOCKED_SKILL.level}</span>
-            </span>
-          </li>
-        </ul>
-
-        <div className={styles.footer} aria-hidden="true">
-          <span className={styles.footerLabel}>SOUL LINK</span>
-          <span className={styles.footerTrack}>
-            <span className={styles.footerFill} />
-          </span>
-          <span className={styles.footerValue}>SYNCED</span>
-        </div>
+      <div className={styles.sectionRow}>
+        <span className={styles.sectionLabel}>PASSIVE SKILLS</span>
+        <span className={styles.sectionCount}>04 / 05</span>
       </div>
 
-      <HoloFrame variant="skills" />
-      <NotchedRail side="left" variant="standard" className={styles.railLeft} />
-      <NotchedRail side="right" variant="standard" className={styles.railRight} />
-    </section>
+      <ItemList label="Passive skills" className={styles.list}>
+        {PASSIVE_SKILLS.map(({ name, kind, level, pips, Icon }) => (
+          <ItemRow key={name} className={styles.row}>
+            <span className={styles.rowIcon} aria-hidden="true">
+              <Icon />
+            </span>
+            <span className={styles.rowText}>
+              <span className={styles.rowName}>{name}</span>
+              <span className={styles.rowKind}>{kind}</span>
+            </span>
+            <span className={styles.level}>
+              <PipMeter count={pips} />
+              <span className={styles.levelText}>{level}</span>
+            </span>
+          </ItemRow>
+        ))}
+
+        <ItemRow className={`${styles.row} ${styles.rowLocked}`}>
+          <span className={styles.rowIcon} aria-hidden="true">
+            <LOCKED_SKILL.Icon />
+          </span>
+          <span className={styles.rowText}>
+            <span className={styles.rowName}>{LOCKED_SKILL.name}</span>
+            <span className={styles.rowKind}>{LOCKED_SKILL.kind}</span>
+          </span>
+          <span className={styles.level}>
+            <LockIcon className={styles.lockIcon} aria-hidden="true" />
+            <span className={styles.levelText}>{LOCKED_SKILL.level}</span>
+          </span>
+        </ItemRow>
+      </ItemList>
+
+      <div className={styles.footer} aria-hidden="true">
+        <span className={styles.footerLabel}>SOUL LINK</span>
+        <span className={styles.footerTrack}>
+          <span className={styles.footerFill} />
+        </span>
+        <span className={styles.footerValue}>SYNCED</span>
+      </div>
+    </PanelShell>
   );
 }
