@@ -244,22 +244,6 @@
   filter: drop-shadow(0 0 7px rgba(var(--rgb-cyan), 0.55));
 }
 
-.flare {
-  position: absolute;
-  top: calc(var(--housing-top) + var(--y-core));
-  left: 3%;
-  right: 3%;
-  height: 3px;
-  z-index: 8;
-  border-radius: 999px;
-  transform-origin: center;
-  background: linear-gradient(90deg, transparent, var(--color-cyan-core) 20%, var(--color-white) 50%, var(--color-cyan-core) 80%, transparent);
-  box-shadow:
-    0 0 14px 3px rgba(var(--rgb-cyan-bright), 0.92),
-    0 0 52px 12px rgba(var(--rgb-cyan), 0.56);
-  pointer-events: none;
-}
-
 @media (max-width: 1080px) {
   .emitter {
     --crest-top: 6px;

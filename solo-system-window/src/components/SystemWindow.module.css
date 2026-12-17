@@ -207,16 +207,19 @@
   );
   opacity: 0.78;
   transform: translate3d(0, 0, var(--z-scan));
-  animation: scanDrift 12s linear infinite;
+  animation: scanDrift 3s linear infinite;
   pointer-events: none;
 }
 
+/* The scanline pattern repeats every 4px (--scanline-size). Drifting by one
+   period keeps the loop seamless at the previous 16px/12s speed (4px per 3s)
+   while running on the compositor; the z depth is preserved in the keyframes. */
 @keyframes scanDrift {
   from {
-    background-position: 0 0;
+    transform: translate3d(0, 0, var(--z-scan));
   }
   to {
-    background-position: 0 16px;
+    transform: translate3d(0, var(--scanline-size), var(--z-scan));
   }
 }
 
@@ -250,87 +253,6 @@
   );
   mix-blend-mode: screen;
   opacity: 0.85;
-}
-
-.pulse {
-  position: absolute;
-  inset: 4px 10px 8px;
-  overflow: hidden;
-  clip-path: polygon(
-    2.7% 0,
-    97.3% 0,
-    100% 6.1%,
-    100% 93.9%,
-    96.6% 100%,
-    3.4% 100%,
-    0 93.9%,
-    0 6.1%
-  );
-}
-
-.pulseFlash {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    50% 48% at 50% 48%,
-    rgba(var(--rgb-cyan-core), 0.8) 0%,
-    rgba(var(--rgb-cyan-bright), 0.4) 28%,
-    rgba(var(--rgb-blue-deep), 0.16) 55%,
-    transparent 78%
-  );
-  mix-blend-mode: screen;
-}
-
-.pulseRing {
-  position: absolute;
-  inset: 12% 8%;
-  border: 2px solid rgba(var(--rgb-cyan-ring), 0.9);
-  border-radius: 46%;
-  box-shadow:
-    0 0 24px rgba(var(--rgb-cyan), 0.85),
-    inset 0 0 26px rgba(var(--rgb-cyan), 0.45),
-    0 0 80px rgba(var(--rgb-blue-deep), 0.54);
-}
-
-.pulseRingLate {
-  border-width: 1.2px;
-  border-color: rgba(var(--rgb-cyan-core), 0.68);
-}
-
-.pulseCore {
-  position: absolute;
-  top: 48%;
-  left: 50%;
-  width: 280px;
-  height: 280px;
-  margin: -140px 0 0 -140px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(var(--rgb-white), 0.95) 0%,
-    rgba(var(--rgb-cyan-bright), 0.6) 18%,
-    rgba(var(--rgb-blue-deep), 0.22) 44%,
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-}
-
-.pulseSweep {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 84px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(var(--rgb-cyan-bright), 0.14) 34%,
-    rgba(var(--rgb-cyan-core), 0.66) 56%,
-    rgba(var(--rgb-cyan-bright), 0.18) 64%,
-    transparent 100%
-  );
-  box-shadow: 0 0 30px rgba(var(--rgb-cyan), 0.4);
-  mix-blend-mode: screen;
 }
 
 /* ==========================================================================
@@ -414,19 +336,5 @@
 
   .topSpill {
     height: 140px;
-  }
-
-  .pulse {
-    inset: 2px 4px 6px;
-  }
-
-  .pulseCore {
-    width: 190px;
-    height: 190px;
-    margin: -95px 0 0 -95px;
-  }
-
-  .pulseSweep {
-    height: 64px;
   }
 }

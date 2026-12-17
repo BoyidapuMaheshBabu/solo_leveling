@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { SummonFlare } from '../fx/SummonFlare';
 import styles from './TopEmitterRail.module.css';
 
 interface TopEmitterRailProps {
@@ -13,7 +13,6 @@ interface TopEmitterRailProps {
  * seams, a central crest and a wide downward bloom spill.
  */
 export function TopEmitterRail({ pulseKey = 0 }: TopEmitterRailProps) {
-  const reduceMotion = useReducedMotion();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const edgeId = `emitter-edge-${uid}`;
 
@@ -99,15 +98,7 @@ export function TopEmitterRail({ pulseKey = 0 }: TopEmitterRailProps) {
         <path d="M112 8 118 8 122 12M16 24 10 24 6 20" fill="none" stroke="var(--color-cyan-bright)" strokeWidth="1.1" opacity="0.7" />
       </svg>
 
-      {pulseKey > 0 && !reduceMotion && (
-        <motion.span
-          key={pulseKey}
-          className={styles.flare}
-          initial={{ opacity: 0, scaleX: 0.55 }}
-          animate={{ opacity: [0, 1, 0], scaleX: [0.55, 1.02, 1.08] }}
-          transition={{ duration: 1.15, times: [0, 0.16, 1], ease: 'easeOut' }}
-        />
-      )}
+      <SummonFlare pulseKey={pulseKey} />
     </div>
   );
 }
